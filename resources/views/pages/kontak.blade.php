@@ -10,6 +10,13 @@
     $mapsLink = $contact?->mapsLink();
 @endphp
 
+@section('after-header')
+    <x-prayer-led-bar
+        :prayers="$prayers"
+        :next-prayer="collect($prayers)->firstWhere('is_next', true)"
+        :location="$prayerSchedule['location'] ?? null" />
+@endsection
+
 @section('content')
     <section class="contact-page-hero">
         <div class="site-container contact-hero-inner">

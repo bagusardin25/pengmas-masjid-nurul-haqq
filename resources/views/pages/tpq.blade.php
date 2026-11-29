@@ -13,6 +13,13 @@
     ]);
 @endphp
 
+@section('after-header')
+    <x-prayer-led-bar
+        :prayers="$prayers"
+        :next-prayer="collect($prayers)->firstWhere('is_next', true)"
+        :location="$prayerSchedule['location'] ?? null" />
+@endsection
+
 @section('content')
     <x-page-hero eyebrow="Program TPQ" :title="$tpq?->hero_title ?? 'Program TPQ'" :description="$tpq?->hero_description" :action-url="$registrationUrl" action-label="Daftar TPQ" />
 

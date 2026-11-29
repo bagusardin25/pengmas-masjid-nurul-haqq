@@ -9,6 +9,13 @@
     $hasAnyReport = $latestReports->contains(fn ($reports) => $reports->isNotEmpty());
 @endphp
 
+@section('after-header')
+    <x-prayer-led-bar
+        :prayers="$prayers"
+        :next-prayer="collect($prayers)->firstWhere('is_next', true)"
+        :location="$prayerSchedule['location'] ?? null" />
+@endsection
+
 @section('content')
     <x-page-hero eyebrow="ZISWAF" :title="$ziswaf?->hero_title ?? 'ZISWAF'" :description="$ziswaf?->hero_description"
         :action-url="$hasBankAccount ? '#cara-menyalurkan' : null" action-label="Cara menyalurkan" />

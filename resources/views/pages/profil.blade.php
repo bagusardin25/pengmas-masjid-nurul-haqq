@@ -9,6 +9,13 @@
         : [];
 @endphp
 
+@section('after-header')
+    <x-prayer-led-bar
+        :prayers="$prayers"
+        :next-prayer="collect($prayers)->firstWhere('is_next', true)"
+        :location="$prayerSchedule['location'] ?? null" />
+@endsection
+
 @section('content')
     <x-page-hero eyebrow="Profil" :title="$about?->hero_title ?? 'Profil Masjid Nurul Haqq'" :description="$about?->hero_description" />
 

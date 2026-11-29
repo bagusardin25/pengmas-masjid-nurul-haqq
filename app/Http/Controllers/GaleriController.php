@@ -7,6 +7,8 @@ use App\Models\Article;
 use App\Models\GalleryAlbum;
 use App\Models\GalleryCategory;
 use App\Models\GalleryVideo;
+use App\Services\PrayerSchedule;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -25,8 +27,15 @@ class GaleriController extends Controller
     /** Batas atas agar ?video=999999 tidak memuat semua data sekaligus. */
     private const MAX_SHOWN = 300;
 
-    public function index(Request $request): View|JsonResponse
+    public function index(Request $request, PrayerSchedule $prayerSchedule): View|JsonResponse
     {
+        $today = CarbonImmutable::now('Asia/Jakarta');
+        [
+            'schedule' => $prayerScheduleData,
+            'prayers' => $prayers,
+            'next' => $nextPrayer,
+        ] = $prayerSchedule->forDay($today);
+
         // Hanya kategori yang punya album atau video terbit yang tampil sebagai filter.
         $categories = GalleryCategory::query()
             ->where(fn (Builder $query) => $query
@@ -62,8 +71,12 @@ class GaleriController extends Controller
         [$videos, $moreVideosUrl] = $this->firstItems($request, $videoQuery, 'video', self::VIDEOS_STEP);
         [$articles, $moreArticlesUrl] = $this->firstItems($request, $articleQuery, 'artikel', self::ARTICLES_STEP);
 
-        return view('pages.galeri', compact(
-            'categories', 'activeCategory', 'albums', 'videos', 'articles', 'moreAlbumsUrl', 'moreVideosUrl', 'moreArticlesUrl',
+        return view('pages.galeri', array_merge(
+            compact(
+                'categories', 'activeCategory', 'albums', 'videos', 'articles', 'moreAlbumsUrl', 'moreVideosUrl', 'moreArticlesUrl',
+                'today', 'prayers', 'nextPrayer',
+            ),
+            ['prayerSchedule' => $prayerScheduleData],
         ));
     }
 

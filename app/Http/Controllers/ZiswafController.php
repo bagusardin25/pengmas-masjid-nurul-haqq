@@ -8,6 +8,8 @@ use App\Models\ZiswafFund;
 use App\Models\ZiswafPage;
 use App\Models\ZiswafProgram;
 use App\Models\ZiswafReport;
+use App\Services\PrayerSchedule;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,9 +21,15 @@ class ZiswafController extends Controller
     /** Jumlah laporan per halaman di daftar semua laporan. */
     private const REPORTS_PER_PAGE = 12;
 
-    public function index(): View
+    public function index(PrayerSchedule $prayerSchedule): View
     {
         $categories = ReportCategory::cases();
+        $today = CarbonImmutable::now('Asia/Jakarta');
+        [
+            'schedule' => $prayerScheduleData,
+            'prayers' => $prayers,
+            'next' => $nextPrayer,
+        ] = $prayerSchedule->forDay($today);
 
         $latestReports = collect($categories)->mapWithKeys(fn (ReportCategory $category) => [
             $category->value => ZiswafReport::query()
@@ -40,6 +48,10 @@ class ZiswafController extends Controller
             'contacts' => ZiswafContact::query()->ordered()->get(),
             'categories' => $categories,
             'latestReports' => $latestReports,
+            'today' => $today,
+            'prayerSchedule' => $prayerScheduleData,
+            'prayers' => $prayers,
+            'nextPrayer' => $nextPrayer,
         ]);
     }
 
