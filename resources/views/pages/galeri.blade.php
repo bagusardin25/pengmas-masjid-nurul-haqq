@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Galeri')
-@section('description', 'Album foto, video kajian, dan artikel kegiatan Masjid Jami Nurul Haqq.')
+@section('description', 'Album foto, video kajian, dan artikel kegiatan Masjid Nurul Haqq.')
 
 @php
     $setting = $siteContact->setting();
@@ -64,9 +64,8 @@
                         </article>
                     @endforeach
                 </div>
-
-                @if ($albums->hasPages())
-                    <div class="report-pagination">{{ $albums->links(null, ['label' => 'album']) }}</div>
+                @if ($moreAlbumsUrl)
+                    <x-load-more :url="$moreAlbumsUrl" label="album" />
                 @endif
             @endif
         </div>

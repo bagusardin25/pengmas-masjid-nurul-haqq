@@ -16,9 +16,10 @@
             <p class="breadcrumb"><a href="{{ route('home') }}">Beranda</a> / Kontak</p>
             <p class="eyebrow eyebrow-light">Kontak</p>
             <h1>Hubungi pengurus masjid</h1>
-            <p>Untuk layanan ZISWAF, pendaftaran TPQ, dan kebutuhan ibadah lainnya. Mari terhubung dengan Masjid Jami Nurul Haqq.</p>
+            <p class="mb-5">Untuk layanan ZISWAF, pendaftaran TPQ, dan kebutuhan ibadah lainnya. Mari terhubung dengan
+                Masjid Nurul Haqq.</p>
             @if ($whatsappUrl)
-                <a class="button button-gold" href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-comment-dots text-[14px]" aria-hidden="true"></i> Tanya via WhatsApp</a>
+                <a class="mt-5 button button-gold" href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-comment-dots text-[14px]" aria-hidden="true"></i> Tanya via WhatsApp</a>
             @endif
         </div>
     </section>
@@ -58,7 +59,7 @@
                             <span class="contact-icon" aria-hidden="true"><i class="fa-solid fa-hashtag text-[14px]" aria-hidden="true"></i></span>
                             <span class="contact-meta">
                                 <small>Instagram</small>
-                                <strong>{{ '@'.$contact->instagram }}</strong>
+                                <strong>{{ '@' . $contact->instagram }}</strong>
                             </span>
                             <span class="contact-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right text-[13px]" aria-hidden="true"></i></span>
                         </a>
@@ -85,7 +86,8 @@
                     @endif
 
                     @if ($phones->isEmpty() && blank($contact?->email))
-                        <p class="gallery-empty">Kontak pengurus sedang diperbarui. Silakan datang langsung ke sekretariat masjid.</p>
+                        <p class="gallery-empty">Kontak pengurus sedang diperbarui. Silakan datang langsung ke sekretariat
+                            masjid.</p>
                     @endif
                 </div>
             </div>
@@ -93,18 +95,23 @@
             <div class="contact-right" data-reveal>
                 <p class="eyebrow contact-location-label">Lokasi masjid</p>
                 @if (filled($contact?->maps_embed_url))
-                    <div class="map-embed">
+                    <div class="map-embed h-[340px]">
                         <iframe src="{{ $contact->maps_embed_url }}" title="Peta lokasi Masjid Nurul Haqq di Google Maps"
                             loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                     </div>
                 @else
                     <div class="map-panel">
                         <div class="map-icon" aria-hidden="true">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="2.5"></circle>
+                            </svg>
                         </div>
                         <div class="map-content">
                             <h3>Masjid Nurul Haqq</h3>
-                            <p>Perlu bantuan? Silakan kunjungi kami di lokasi atau hubungi pengurus untuk informasi lebih detail.</p>
+                            <p>Perlu bantuan? Silakan kunjungi kami di lokasi atau hubungi pengurus untuk informasi lebih
+                                detail.</p>
                         </div>
                     </div>
                 @endif

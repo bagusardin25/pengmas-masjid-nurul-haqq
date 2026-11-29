@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Jadwal & Kegiatan')
-@section('description', 'Jadwal sholat dan kegiatan rutin jamaah Masjid Jami Nurul Haqq.')
+@section('description', 'Jadwal sholat dan kegiatan rutin jamaah Masjid Nurul Haqq.')
 
 @section('after-header')
     <x-prayer-led-bar
@@ -11,37 +11,16 @@
 @endsection
 
 @section('content')
-    <x-page-hero eyebrow="Jadwal & kegiatan" :title="$page?->hero_title ?? 'Jadwal & Kegiatan'" :description="$page?->hero_description" :action-url="$siteContact->contactUrl()" action-label="Tanya jadwal ke pengurus" />
+    <x-page-hero eyebrow="Jadwal & kegiatan" :title="$page?->hero_title ?? 'Jadwal & Kegiatan'" :description="$page?->hero_description" :action-url="$siteContact->contactUrl()"
+        action-label="Tanya jadwal ke pengurus" />
 
-    <section class="section">
+    <section class="section schedule-prayer" aria-labelledby="judul-sholat">
         <div class="site-container">
-            <div class="prayer-banner hero-stagger" style="--d: 260ms">
-                @if ($prayerSchedule)
-                    <div>
-                        <p class="eyebrow eyebrow-light">Jadwal sholat hari ini</p>
-                        <h2>{{ $prayerSchedule['date'] }}</h2>
-                        <p>{{ $prayerSchedule['location'] }} dan sekitarnya · WIB</p>
-                    </div>
-                    <ol class="prayer-grid" aria-label="Waktu sholat">
-                        @foreach ($prayers as $prayer)
-                            <li style="--d: {{ 300 + ($loop->index * 45) }}ms" @class(['prayer-tile', 'hero-stagger', 'prayer-time', 'is-next' => $prayer['is_next']]) @if ($prayer['is_next']) aria-current="time" @endif>
-                                <span>{{ $prayer['name'] }}</span><strong>{{ $prayer['time'] }}</strong>
-                            </li>
-                        @endforeach
-                    </ol>
-                @else
-                    <div>
-                        <p class="eyebrow eyebrow-light">Jadwal sholat hari ini</p>
-                        <h2>Jadwal sholat tidak tersedia saat ini</h2>
-                        <p>Silakan muat ulang halaman beberapa saat lagi.</p>
-                    </div>
-                @endif
-            </div>
-            <p class="data-note hero-stagger" style="--d: 380ms"><strong>Sumber: myQuran</strong> Waktu sholat untuk wilayah Sidoarjo, diperbarui setiap hari.</p>
+            <x-prayer-schedule-card :prayer-schedule="$prayerSchedule" :prayers="$prayers" :next-prayer="$nextPrayer" :today="$today" />
         </div>
     </section>
 
-    <section class="section section-muted">
+    <section class="section section-muted schedule-activities">
         <div class="site-container">
             <div data-reveal><x-section-heading eyebrow="Kegiatan jamaah" title="Bertemu dalam kebaikan" /></div>
             <div class="schedule-columns" data-reveal-group>
