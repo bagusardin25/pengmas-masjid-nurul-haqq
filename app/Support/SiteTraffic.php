@@ -52,7 +52,7 @@ class SiteTraffic
             return $this->cached;
         }
 
-        $now = now();
+        $now = now()->toImmutable();
         $today = $now->toDateString();
         $monthStart = $now->startOfMonth()->toDateString();
         $seriesStart = $now->subDays(6)->toDateString();

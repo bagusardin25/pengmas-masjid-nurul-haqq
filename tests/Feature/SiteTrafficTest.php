@@ -32,7 +32,12 @@ test('public page visits increment visitor traffic stats and show in footer', fu
         ->and($stats['today_visitors'])->toBe(2)
         ->and($stats['month_hits'])->toBe(3)
         ->and($stats['total_hits'])->toBe(3)
-        ->and($stats['online'])->toBe(2);
+        ->and($stats['online'])->toBe(2)
+        ->and($stats['series'])->toHaveCount(7)
+        ->and($stats['series'][6]['date'])->toBe(now()->toDateString())
+        ->and($stats['series'][6]['hits'])->toBe(3)
+        ->and($stats['series'][6]['visitors'])->toBe(2)
+        ->and($stats['series'][0]['date'])->toBe(now()->subDays(6)->toDateString());
 });
 
 test('dashboard and login requests are excluded from visitor traffic', function () {
