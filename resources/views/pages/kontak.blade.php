@@ -124,7 +124,7 @@
                 @endif
 
                 <div class="location-card">
-                    <h3>Masjid Jami Nurul Haqq</h3>
+                    <h3>Masjid Nurul Haqq</h3>
                     @if (filled($contact?->address))
                         <p>{{ $contact->address }}</p>
                     @endif

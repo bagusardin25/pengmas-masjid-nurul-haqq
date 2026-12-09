@@ -10,6 +10,7 @@ use App\Http\Controllers\Dashboard\Galeri\GalleryAlbumController;
 use App\Http\Controllers\Dashboard\Galeri\GalleryCategoryController;
 use App\Http\Controllers\Dashboard\Galeri\GalleryPhotoController;
 use App\Http\Controllers\Dashboard\Galeri\GalleryVideoController;
+use App\Http\Controllers\Dashboard\Galeri\YoutubeChannelController;
 use App\Http\Controllers\Dashboard\GaleriController as DashboardGaleriController;
 use App\Http\Controllers\Dashboard\Jadwal\AgendaController;
 use App\Http\Controllers\Dashboard\Jadwal\KitabScheduleController;
@@ -26,6 +27,7 @@ use App\Http\Controllers\Dashboard\ProfilController as DashboardProfilController
 use App\Http\Controllers\Dashboard\Tpq\TpqDocumentationController;
 use App\Http\Controllers\Dashboard\Tpq\TpqFaqController;
 use App\Http\Controllers\Dashboard\Tpq\TpqPillarController;
+use App\Http\Controllers\Dashboard\Tpq\TpqScheduleController;
 use App\Http\Controllers\Dashboard\TpqController as DashboardTpqController;
 use App\Http\Controllers\Dashboard\Ziswaf\ZiswafContactController;
 use App\Http\Controllers\Dashboard\Ziswaf\ZiswafFundController;
@@ -110,6 +112,10 @@ Route::middleware(['auth'])->prefix('dashboard')->group(function () {
         Route::put('/tpq', [DashboardTpqController::class, 'update'])->name('tpq.update');
 
         Route::prefix('tpq')->name('tpq.')->group(function () {
+            Route::resource('jadwal', TpqScheduleController::class)
+                ->only(['store', 'update', 'destroy'])
+                ->parameters(['jadwal' => 'schedule'])
+                ->names('schedules');
             Route::resource('program', TpqPillarController::class)
                 ->only(['store', 'update', 'destroy'])
                 ->parameters(['program' => 'pillar'])
@@ -158,6 +164,8 @@ Route::middleware(['auth'])->prefix('dashboard')->group(function () {
                 ->parameters(['album' => 'album'])
                 ->names('albums');
             Route::get('video/info-youtube', [GalleryVideoController::class, 'lookup'])->name('videos.lookup');
+            Route::put('channel-youtube', [YoutubeChannelController::class, 'update'])->name('channel.update');
+            Route::post('channel-youtube/sinkronkan', [YoutubeChannelController::class, 'sync'])->name('channel.sync');
             Route::resource('video', GalleryVideoController::class)
                 ->only(['store', 'update', 'destroy'])
                 ->parameters(['video' => 'video'])

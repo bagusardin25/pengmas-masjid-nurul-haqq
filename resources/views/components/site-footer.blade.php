@@ -39,7 +39,13 @@
                     <span class="brand-mark">
                         <img src="{{ asset('images/icons/icon-512.png') }}" alt="logo masjid">
                     </span>
-                    <img class="footer-partner-logo" src="{{ asset('images/logo tus.jpeg') }}" alt="logo tus">
+                </span>
+            </a>
+            <a class="brand brand-inverted" href="https://sby.telkomuniversity.ac.id/">
+                <span class="footer-brand-logos" aria-hidden="true">
+                    <span class="brand-mark">
+                        <img class="footer-partner-logo" src="{{ asset('images/logo tus.jpeg') }}" alt="logo tus">
+                    </span>
                 </span>
             </a>
             <p>{{ $footerContact?->address ?? 'Griya Taman Asri Blok FF 08-09, Tawangsari, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur.' }}

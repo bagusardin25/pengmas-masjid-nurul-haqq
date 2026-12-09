@@ -85,7 +85,7 @@
                 </fieldset>
 
                 <div class="dash-form-actions">
-                    <button type="submit" class="dash-button dash-button-primary">Simpan teks halaman</button>
+                    <button type="submit" class="dash-button dash-button-primary dash-button-lg">Simpan Teks Halaman</button>
                 </div>
             </form>
         </section>
@@ -97,13 +97,18 @@
                 <p>Angka singkat di samping pengantar, misalnya luas tanah atau daya tampung.</p>
             </header>
 
+            <div class="dash-list-heading">
+                <h3>Daftar statistik tersimpan</h3>
+                <span class="dash-count-pill">{{ $stats->count() }} item</span>
+            </div>
+
             <div class="dash-list">
                 @forelse ($stats as $stat)
                     <div class="dash-item">
                         <form method="POST" action="{{ route('dashboard.profil.stats.update', $stat) }}" class="dash-item-form dash-grid-stat">
                             @csrf
                             @method('PUT')
-                            <x-dashboard.field :bag="'stat-'.$stat->id" name="value" label="Nilai" :value="$stat->value" required />
+                            <x-dashboard.field :bag="'stat-'.$stat->id" name="value" label="Angka / nilai" :value="$stat->value" required />
                             <x-dashboard.field :bag="'stat-'.$stat->id" name="label" label="Keterangan" :value="$stat->label" required />
                             <x-dashboard.field :bag="'stat-'.$stat->id" name="icon" label="Ikon" type="select" :options="$iconOptions" :value="$stat->icon?->value" />
                             <x-dashboard.field :bag="'stat-'.$stat->id" name="sort_order" label="Urutan" type="number" :show-optional="false" :value="$stat->sort_order" />
@@ -112,19 +117,27 @@
                         <x-dashboard.delete-form :id="'hapus-stat-'.$stat->id" :action="route('dashboard.profil.stats.destroy', $stat)" :label="'statistik “'.$stat->label.'”'" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada statistik. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada statistik. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.profil.stats.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah statistik</h3>
-                <div class="dash-item-form dash-grid-stat">
-                    <x-dashboard.field bag="stat-new" name="value" label="Nilai" placeholder="270 m²" required />
-                    <x-dashboard.field bag="stat-new" name="label" label="Keterangan" placeholder="Luas tanah" required />
+                <h3>Tambah statistik baru</h3>
+                <div class="dash-item-form dash-grid-three">
+                    <x-dashboard.field bag="stat-new" name="value" label="Angka / nilai" placeholder="Contoh: 270 m²" required />
+                    <x-dashboard.field bag="stat-new" name="label" label="Keterangan" placeholder="Contoh: Luas tanah" required />
                     <x-dashboard.field bag="stat-new" name="icon" label="Ikon" type="select" :options="$iconOptions" />
-                    <x-dashboard.field bag="stat-new" name="sort_order" label="Urutan" type="number" :show-optional="false" placeholder="Otomatis" />
-                    <x-dashboard.item-actions submit-label="Tambah" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('stat-new')->has('sort_order')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Atur urutan tampilan (opsional)</span>
+                            <span class="dash-advanced-preview">Otomatis di urutan terakhir</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="stat-new" name="sort_order" label="Nomor urutan" type="number" :show-optional="false" placeholder="Kosongkan untuk otomatis" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Statistik" class="dash-actions-row" />
                 </div>
             </form>
         </section>
@@ -136,6 +149,11 @@
                 <p>Kartu di bagian “Lebih dari tempat sholat”.</p>
             </header>
 
+            <div class="dash-list-heading">
+                <h3>Daftar peran tersimpan</h3>
+                <span class="dash-count-pill">{{ $roles->count() }} item</span>
+            </div>
+
             <div class="dash-list">
                 @forelse ($roles as $role)
                     <div class="dash-item">
@@ -145,25 +163,33 @@
                             <x-dashboard.field :bag="'role-'.$role->id" name="title" label="Judul" :value="$role->title" required />
                             <x-dashboard.field :bag="'role-'.$role->id" name="icon" label="Ikon" type="select" :options="$iconOptions" :value="$role->icon?->value" />
                             <x-dashboard.field :bag="'role-'.$role->id" name="sort_order" label="Urutan" type="number" :show-optional="false" :value="$role->sort_order" />
-                            <x-dashboard.field :bag="'role-'.$role->id" name="description" label="Deskripsi" type="textarea" rows="2" :value="$role->description" class="dash-span-full" />
+                            <x-dashboard.field :bag="'role-'.$role->id" name="description" label="Penjelasan singkat" type="textarea" rows="2" :value="$role->description" class="dash-span-full" />
                             <x-dashboard.item-actions :delete-form="'hapus-role-'.$role->id" :label="'peran “'.$role->title.'”'" />
                         </form>
                         <x-dashboard.delete-form :id="'hapus-role-'.$role->id" :action="route('dashboard.profil.roles.destroy', $role)" :label="'peran “'.$role->title.'”'" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada peran masjid. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada peran masjid. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.profil.roles.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah peran</h3>
-                <div class="dash-item-form dash-grid-role">
-                    <x-dashboard.field bag="role-new" name="title" label="Judul" placeholder="Ibadah & pengajian" required />
+                <h3>Tambah peran masjid</h3>
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="role-new" name="title" label="Judul peran" placeholder="Contoh: Ibadah & pengajian" required />
                     <x-dashboard.field bag="role-new" name="icon" label="Ikon" type="select" :options="$iconOptions" />
-                    <x-dashboard.field bag="role-new" name="sort_order" label="Urutan" type="number" :show-optional="false" placeholder="Otomatis" />
-                    <x-dashboard.field bag="role-new" name="description" label="Deskripsi" type="textarea" rows="2" class="dash-span-full" />
-                    <x-dashboard.item-actions submit-label="Tambah" />
+                    <x-dashboard.field bag="role-new" name="description" label="Penjelasan singkat" type="textarea" rows="2" class="dash-span-full" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('role-new')->has('sort_order')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Atur urutan tampilan (opsional)</span>
+                            <span class="dash-advanced-preview">Otomatis di urutan terakhir</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="role-new" name="sort_order" label="Nomor urutan" type="number" :show-optional="false" placeholder="Kosongkan untuk otomatis" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Peran" class="dash-actions-row" />
                 </div>
             </form>
         </section>
@@ -174,6 +200,11 @@
                 <h2 id="fasilitas-title">Fasilitas</h2>
                 <p>Daftar sarana masjid. Fasilitas yang disembunyikan tidak tampil di Profil maupun Beranda.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Daftar fasilitas tersimpan</h3>
+                <span class="dash-count-pill">{{ $facilities->count() }} fasilitas</span>
+            </div>
 
             <div class="dash-list">
                 @forelse ($facilities as $facility)
@@ -189,18 +220,26 @@
                         <x-dashboard.delete-form :id="'hapus-facility-'.$facility->id" :action="route('dashboard.profil.facilities.destroy', $facility)" :label="'fasilitas “'.$facility->name.'”'" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada fasilitas. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada fasilitas. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.profil.facilities.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah fasilitas</h3>
-                <div class="dash-item-form dash-grid-facility">
-                    <x-dashboard.field bag="facility-new" name="name" label="Nama fasilitas" placeholder="Tempat wudhu" required />
-                    <x-dashboard.field bag="facility-new" name="sort_order" label="Urutan" type="number" :show-optional="false" placeholder="Otomatis" />
+                <h3>Tambah fasilitas baru</h3>
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="facility-new" name="name" label="Nama fasilitas" placeholder="Contoh: Tempat wudhu" required />
                     <x-dashboard.visibility bag="facility-new" :checked="true" />
-                    <x-dashboard.item-actions submit-label="Tambah" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('facility-new')->has('sort_order')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Atur urutan tampilan (opsional)</span>
+                            <span class="dash-advanced-preview">Otomatis di urutan terakhir</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="facility-new" name="sort_order" label="Nomor urutan" type="number" :show-optional="false" placeholder="Kosongkan untuk otomatis" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Fasilitas" class="dash-actions-row" />
                 </div>
             </form>
         </section>
@@ -211,6 +250,11 @@
                 <h2 id="pengurus-title">Pengurus</h2>
                 <p>Struktur organisasi yang tampil di bagian sejarah &amp; kepengurusan.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Daftar pengurus tersimpan</h3>
+                <span class="dash-count-pill">{{ $members->count() }} orang</span>
+            </div>
 
             <div class="dash-list">
                 @forelse ($members as $member)
@@ -228,20 +272,28 @@
                         <x-dashboard.delete-form :id="'hapus-member-'.$member->id" :action="route('dashboard.profil.members.destroy', $member)" :label="'pengurus “'.$member->name.'”'" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada pengurus. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada pengurus. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.profil.members.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah pengurus</h3>
-                <div class="dash-item-form dash-grid-member">
-                    <x-dashboard.field bag="member-new" name="position" label="Jabatan" placeholder="Ketua" required />
-                    <x-dashboard.field bag="member-new" name="name" label="Nama" required />
-                    <x-dashboard.field bag="member-new" name="note" label="Keterangan" placeholder="Pengurus masjid" />
-                    <x-dashboard.field bag="member-new" name="sort_order" label="Urutan" type="number" :show-optional="false" placeholder="Otomatis" />
+                <h3>Tambah pengurus baru</h3>
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="member-new" name="position" label="Jabatan" placeholder="Contoh: Ketua Takmir" required />
+                    <x-dashboard.field bag="member-new" name="name" label="Nama lengkap" placeholder="Contoh: H. Ahmad" required />
+                    <x-dashboard.field bag="member-new" name="note" label="Keterangan" placeholder="Contoh: Bidang Idaroh" />
                     <x-dashboard.visibility bag="member-new" :checked="true" />
-                    <x-dashboard.item-actions submit-label="Tambah" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('member-new')->has('sort_order')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Atur urutan tampilan (opsional)</span>
+                            <span class="dash-advanced-preview">Otomatis di urutan terakhir</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="member-new" name="sort_order" label="Nomor urutan" type="number" :show-optional="false" placeholder="Kosongkan untuk otomatis" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Pengurus" class="dash-actions-row" />
                 </div>
             </form>
         </section>

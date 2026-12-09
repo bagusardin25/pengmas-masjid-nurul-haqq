@@ -14,7 +14,7 @@
         </div>
         <div class="relative flex flex-wrap [gap:12px]">
             <a href="{{ route('ziswaf') }}"
-                class="inline-flex items-center [gap:10px] min-h-[52px] [padding:0_24px] rounded-[14px] bg-[#E2B84B] text-[#0B3B2C] text-[16px] font-extrabold no-underline w-full md:w-max">
+                class="inline-flex items-center [gap:10px] min-h-[52px] [padding:0_24px] rounded-[14px] bg-[#E2B84B] text-[#0B3B2C] text-[15px] font-extrabold no-underline w-full md:w-max">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path
@@ -22,7 +22,7 @@
                     </path>
                 </svg>Donasi ZISWAF</a>
             <a href="{{ route('jadwal') }}"
-                class="inline-flex items-center [gap:10px] min-h-[52px] [padding:0_24px] rounded-[14px] [border:1.5px_solid_rgba(255,255,255,0.5)] text-[#FFFFFF] text-[16px] font-bold no-underline w-full md:w-max">Lihat
+                class="inline-flex items-center [gap:10px] min-h-[52px] [padding:0_24px] rounded-[14px] [border:1.5px_solid_rgba(255,255,255,0.5)] text-[#FFFFFF] text-[15px] font-bold no-underline w-full md:w-max">Lihat
                 jadwal</a>
         </div>
     </div>

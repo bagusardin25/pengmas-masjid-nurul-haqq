@@ -44,7 +44,7 @@
                     <x-dashboard.field bag="profile" name="email" label="Email" type="email" :value="$user->email" required />
                 </div>
                 <div class="dash-form-actions">
-                    <button type="submit" class="dash-button dash-button-primary">Simpan profil</button>
+                    <button type="submit" class="dash-button dash-button-primary dash-button-lg">Simpan Profil Saya</button>
                 </div>
             </form>
         </section>
@@ -52,20 +52,20 @@
         {{-- Ganti password --}}
         <section id="password" class="dash-panel" aria-labelledby="password-title">
             <header class="dash-panel-header">
-                <h2 id="password-title">Ganti password</h2>
-                <p>Gunakan minimal 8 karakter dan jangan memakai password yang sama dengan akun lain.</p>
+                <h2 id="password-title">Ganti kata sandi (password)</h2>
+                <p>Gunakan minimal 8 huruf/angka agar akun pengurus tetap aman.</p>
             </header>
 
             <form method="POST" action="{{ route('password.update') }}" class="dash-form">
                 @csrf
                 @method('PUT')
+                <x-dashboard.field bag="updatePassword" name="current_password" label="Password saat ini" type="password" required />
                 <div class="dash-field-row">
-                    <x-dashboard.field bag="updatePassword" name="current_password" label="Password saat ini" type="password" required />
-                    <x-dashboard.field bag="updatePassword" name="password" label="Password baru" type="password" required />
-                    <x-dashboard.field bag="updatePassword" name="password_confirmation" label="Ulangi password baru" type="password" required />
+                    <x-dashboard.field bag="updatePassword" name="password" label="Password baru" type="password" required hint="Minimal 8 karakter." />
+                    <x-dashboard.field bag="updatePassword" name="password_confirmation" label="Ketik ulang password baru" type="password" required />
                 </div>
                 <div class="dash-form-actions">
-                    <button type="submit" class="dash-button dash-button-primary">Ganti password</button>
+                    <button type="submit" class="dash-button dash-button-primary dash-button-lg">Simpan Password Baru</button>
                 </div>
             </form>
         </section>
@@ -73,9 +73,14 @@
         {{-- Daftar admin --}}
         <section id="admin" class="dash-panel" aria-labelledby="admin-title">
             <header class="dash-panel-header">
-                <h2 id="admin-title">Daftar admin</h2>
-                <p>Semua admin bisa mengubah seluruh isi situs. Hapus akun pengurus yang sudah tidak bertugas.</p>
+                <h2 id="admin-title">Daftar admin pengurus</h2>
+                <p>Semua admin bisa mengubah seluruh isi website. Hapus akun pengurus yang sudah tidak bertugas.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Admin aktif</h3>
+                <span class="dash-count-pill">{{ $admins->count() }} orang</span>
+            </div>
 
             <ul class="dash-mini-list dash-admin-list">
                 @foreach ($admins as $admin)
@@ -99,13 +104,14 @@
 
             <form method="POST" action="{{ route('dashboard.admins.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah admin</h3>
+                <h3>Tambah admin pengurus baru</h3>
+                <p class="dash-add-lead">Buat akun login baru untuk takmir atau pengurus yang ikut membantu mengelola website.</p>
                 <div class="dash-item-form dash-grid-admin">
-                    <x-dashboard.field bag="admin" name="name" label="Nama" placeholder="Gatot Bambang" required />
-                    <x-dashboard.field bag="admin" name="email" label="Email" type="email" placeholder="nama@gmail.com" required />
+                    <x-dashboard.field bag="admin" name="name" label="Nama lengkap" placeholder="Contoh: Pak Gatot Bambang" required />
+                    <x-dashboard.field bag="admin" name="email" label="Email untuk login" type="email" placeholder="Contoh: nama@gmail.com" required />
                     <x-dashboard.field bag="admin" name="password" label="Password" type="password" required hint="Minimal 8 karakter." />
-                    <x-dashboard.field bag="admin" name="password_confirmation" label="Ulangi password" type="password" required />
-                    <x-dashboard.item-actions submit-label="Tambah admin" class="dash-actions-row" />
+                    <x-dashboard.field bag="admin" name="password_confirmation" label="Ketik ulang password" type="password" required />
+                    <x-dashboard.item-actions submit-label="Tambah Admin" class="dash-actions-row" />
                 </div>
             </form>
         </section>

@@ -22,7 +22,6 @@ class TpqPage extends Model
         'summary',
         'info_description',
         'info_age_range',
-        'info_schedule',
         'info_fee',
         'registration_title',
         'registration_description',

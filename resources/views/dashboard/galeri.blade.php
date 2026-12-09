@@ -8,6 +8,16 @@
 
     $statusOptions = collect($statuses)->mapWithKeys(fn ($status) => [$status->value => $status->label()])->all();
     $categoryOptions = ['' => 'Tanpa kategori'] + $categories->pluck('name', 'id')->all();
+    $limitOptions = collect($youtubeLimits)->mapWithKeys(fn ($limit) => [$limit => $limit.' video terbaru'])->all();
+    $channelBag = $errors->getBag('youtube-channel');
+    $videoNewBag = $errors->getBag('video-new');
+    $skipShortsChecked = $channelBag->any() ? (bool) old('skip_shorts') : ($youtubeChannel?->skip_shorts ?? true);
+    $autoSyncChecked = $channelBag->any() ? (bool) old('auto_sync') : ($youtubeChannel?->auto_sync ?? true);
+    $defaultVideoMode = $videoNewBag->any() ? 'single' : 'channel';
+    $channelAdvancedOpen = $channelBag->hasAny(['max_videos', 'default_category_id', 'default_status']);
+    $singleAdvancedOpen = $videoNewBag->hasAny(['title', 'date', 'duration', 'status', 'description']);
+    $currentChannelCategoryName = $categoryOptions[$youtubeChannel?->default_category_id ?? ''] ?? 'Tanpa kategori';
+    $currentChannelStatusLabel = $youtubeChannel?->default_status?->label() ?? 'Terbit';
 
     $perPage = 5;
 
@@ -89,15 +99,24 @@
 
             <form method="POST" action="{{ route('dashboard.galeri.albums.store') }}" class="dash-add">
                 @csrf
-                <h3>Buat album baru</h3>
-                <div class="dash-item-form dash-grid-six">
-                    <x-dashboard.field bag="album-new" name="title" label="Judul album" placeholder="Peringatan Maulid Nabi 1448 H" required class="dash-span-3" />
+                <h3>Buat album foto baru</h3>
+                <p class="dash-add-lead">Buat nama albumnya dulu di sini, setelah itu langsung diarahkan ke halaman unggah foto.</p>
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="album-new" name="title" label="Judul album kegiatan" placeholder="Contoh: Peringatan Maulid Nabi 1448 H" required class="dash-span-full" />
                     <x-dashboard.field bag="album-new" name="category_id" label="Kategori" type="select" :options="$categoryOptions" />
                     <x-dashboard.field bag="album-new" name="date" label="Tanggal kegiatan" type="date" />
-                    <x-dashboard.field bag="album-new" name="status" label="Status" type="select" :options="$statusOptions" value="published" required />
-                    <x-dashboard.field bag="album-new" name="location" label="Lokasi" placeholder="Ruang utama masjid" class="dash-span-2" />
-                    <x-dashboard.field bag="album-new" name="description" label="Keterangan" type="textarea" rows="1" class="dash-span-4" />
-                    <x-dashboard.item-actions submit-label="Buat album lalu unggah foto" class="dash-actions-row" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('album-new')->hasAny(['status', 'location', 'description'])) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Lokasi, keterangan, &amp; status (opsional)</span>
+                            <span class="dash-advanced-preview">Langsung Terbit</span>
+                        </summary>
+                        <div class="dash-advanced-body dash-grid-two">
+                            <x-dashboard.field bag="album-new" name="location" label="Lokasi" placeholder="Contoh: Ruang utama masjid" />
+                            <x-dashboard.field bag="album-new" name="status" label="Status" type="select" :options="$statusOptions" value="published" required />
+                            <x-dashboard.field bag="album-new" name="description" label="Keterangan singkat" type="textarea" rows="2" class="dash-span-full" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Buat Album Lalu Unggah Foto" class="dash-actions-row" />
                 </div>
             </form>
         </section>
@@ -106,8 +125,13 @@
         <section id="video" class="dash-panel" aria-labelledby="video-title">
             <header class="dash-panel-header">
                 <h2 id="video-title">Video kajian</h2>
-                <p>Video diambil dari YouTube: cukup tempel tautannya, gambar pratinjau dibuat otomatis. Video terbaru tampil paling atas.</p>
+                <p>Daftar video kajian dari YouTube yang tampil di halaman Galeri. Video terbaru tampil paling atas.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Daftar video tersimpan</h3>
+                <span class="dash-count-pill">{{ $videos->count() }} video</span>
+            </div>
 
             <div class="dash-list" x-data="loadMore({ key: 'galeri-video', total: {{ $videos->count() }}, step: {{ $perPage }}, min: {{ $minShown($videos, 'video') }} })">
                 @forelse ($videos as $video)
@@ -121,9 +145,14 @@
                             x-data="youtubeAutofill(@js(route('dashboard.galeri.videos.lookup')))" @change="lookup($event)">
                             @csrf
                             @method('PUT')
-                            <a class="dash-photo-thumb dash-video-thumb" href="{{ $video->watchUrl() }}" target="_blank" rel="noopener" aria-label="Tonton {{ $video->title }} di YouTube">
-                                <img src="{{ $video->thumbnailUrl() }}" alt="" loading="lazy">
-                            </a>
+                            <div class="dash-video-thumb-col">
+                                <a class="dash-photo-thumb dash-video-thumb" href="{{ $video->watchUrl() }}" target="_blank" rel="noopener" aria-label="Tonton {{ $video->title }} di YouTube">
+                                    <img src="{{ $video->thumbnailUrl() }}" alt="" loading="lazy">
+                                </a>
+                                @if ($video->isFromChannel())
+                                    <span class="dash-badge dash-badge-auto">Dari channel</span>
+                                @endif
+                            </div>
                             <div class="dash-item-form dash-grid-six">
                                 <x-dashboard.field :bag="$bag" name="title" label="Judul video" :value="$video->title" class="dash-span-3"
                                     hint="Kosongkan untuk memakai judul dari YouTube." />
@@ -140,31 +169,188 @@
                         <x-dashboard.delete-form :id="'hapus-'.$bag" :action="route('dashboard.galeri.videos.destroy', $video)" :label="$label" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada video. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada video. Hubungkan channel YouTube atau tambahkan 1 video lewat pilihan di bawah.</p>
                 @endforelse
                 <x-dashboard.load-more-button label="video" />
             </div>
 
-            <form method="POST" action="{{ route('dashboard.galeri.videos.store') }}" class="dash-add"
-                x-data="youtubeAutofill(@js(route('dashboard.galeri.videos.lookup')))" @change="lookup($event)">
-                @csrf
-                <h3>Tambah video</h3>
-                <div class="dash-item-form dash-grid-six">
-                    <x-dashboard.field bag="video-new" name="youtube_url" label="Tautan YouTube" type="url" placeholder="https://youtu.be/..." required class="dash-span-3"
-                        hint="Di YouTube pilih Bagikan → Salin. Judul dan durasi terisi otomatis." />
-                    <x-dashboard.field bag="video-new" name="title" label="Judul video" placeholder="Otomatis dari YouTube" class="dash-span-3" />
-                    <x-dashboard.field bag="video-new" name="category_id" label="Kategori" type="select" :options="$categoryOptions" />
-                    <x-dashboard.field bag="video-new" name="speaker" label="Pemateri" class="dash-span-2" />
-                    <x-dashboard.field bag="video-new" name="date" label="Tanggal" type="date" />
-                    <x-dashboard.field bag="video-new" name="duration" label="Durasi" placeholder="Otomatis" />
-                    <x-dashboard.field bag="video-new" name="status" label="Status" type="select" :options="$statusOptions" value="published" required />
-                    <x-dashboard.field bag="video-new" name="description" label="Keterangan" type="textarea" rows="1" class="dash-span-full" />
-                    <div class="dash-item-actions dash-actions-row">
-                        <span class="dash-hint dash-autofill-status" x-show="status" x-text="status" role="status"></span>
-                        <button type="submit" class="dash-button dash-button-secondary" :disabled="busy">Tambah video</button>
-                    </div>
+            {{-- Kotak terpadu tambah & sinkronisasi video YouTube (ramah untuk pengurus senior) --}}
+            <div class="dash-video-hub" x-data="{ mode: '{{ $defaultVideoMode }}' }">
+                <div class="dash-video-modes" role="tablist" aria-label="Pilih cara menambah video YouTube">
+                    <button type="button" role="tab" id="tab-video-channel" aria-controls="panel-video-channel"
+                        :aria-selected="(mode === 'channel').toString()"
+                        :class="['dash-video-mode', mode === 'channel' && 'is-active']"
+                        @click="mode = 'channel'">
+                        <span class="dash-video-mode-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2.5" y="5" width="19" height="14" rx="3" />
+                                <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" stroke="none" />
+                            </svg>
+                        </span>
+                        <span class="dash-video-mode-body">
+                            <span class="dash-video-mode-title">
+                                Dari Channel YouTube
+                                @if ($youtubeChannel?->isConfigured())
+                                    <span class="dash-mode-pill">Terhubung</span>
+                                @else
+                                    <span class="dash-mode-pill dash-mode-pill-muted">Otomatis</span>
+                                @endif
+                            </span>
+                            <span class="dash-video-mode-desc">Tarik video terbaru dari channel YouTube masjid secara otomatis.</span>
+                        </span>
+                        <span class="dash-video-mode-radio" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" role="tab" id="tab-video-single" aria-controls="panel-video-single"
+                        :aria-selected="(mode === 'single').toString()"
+                        :class="['dash-video-mode', mode === 'single' && 'is-active']"
+                        @click="mode = 'single'">
+                        <span class="dash-video-mode-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 8v8M8 12h8" />
+                            </svg>
+                        </span>
+                        <span class="dash-video-mode-body">
+                            <span class="dash-video-mode-title">Tambah 1 Video Saja</span>
+                            <span class="dash-video-mode-desc">Tempel link 1 video YouTube (misal ceramah dari channel lain).</span>
+                        </span>
+                        <span class="dash-video-mode-radio" aria-hidden="true"></span>
+                    </button>
                 </div>
-            </form>
+
+                {{-- Mode 1: Dari Channel YouTube --}}
+                <div id="panel-video-channel" role="tabpanel" aria-labelledby="tab-video-channel"
+                    class="dash-video-hub-body" x-show="mode === 'channel'" @if ($defaultVideoMode !== 'channel') x-cloak @endif>
+
+                    @if ($youtubeChannel?->isConfigured())
+                        <div class="dash-channel-card">
+                            <div class="dash-channel-card-info">
+                                <div class="dash-channel-card-top">
+                                    <span class="dash-status">Channel terhubung</span>
+                                    @if ($youtubeChannel->last_synced_at)
+                                        <span class="dash-channel-time">Diperbarui {{ $youtubeChannel->last_synced_at->timezone('Asia/Jakarta')->locale('id')->diffForHumans() }}</span>
+                                    @endif
+                                </div>
+                                <p class="dash-channel-name">
+                                    @if ($youtubeChannel->channelUrl())
+                                        <a href="{{ $youtubeChannel->channelUrl() }}" target="_blank" rel="noopener">
+                                            {{ $youtubeChannel->channel_title ?: $youtubeChannel->channel_input }}
+                                            <span aria-hidden="true">↗</span>
+                                        </a>
+                                    @else
+                                        {{ $youtubeChannel->channel_title ?: $youtubeChannel->channel_input }}
+                                    @endif
+                                </p>
+                                @if ($youtubeChannel->last_sync_error)
+                                    <p class="dash-error dash-channel-note">Gagal mengambil video: {{ $youtubeChannel->last_sync_error }}</p>
+                                @elseif ($youtubeChannel->last_sync_summary)
+                                    <p class="dash-channel-note">{{ $youtubeChannel->last_sync_summary }}</p>
+                                @else
+                                    <p class="dash-channel-note">Klik tombol di samping untuk mengambil video terbaru dari channel ini.</p>
+                                @endif
+                            </div>
+
+                            <form method="POST" action="{{ route('dashboard.galeri.channel.sync') }}" class="dash-channel-quick-sync">
+                                @csrf
+                                <button type="submit" class="dash-button dash-button-primary dash-button-lg">Ambil Video Terbaru</button>
+                            </form>
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('dashboard.galeri.channel.update') }}" class="dash-item-form dash-channel-form">
+                        @csrf
+                        @method('PUT')
+
+                        <x-dashboard.field bag="youtube-channel" name="channel_input"
+                            :label="$youtubeChannel?->isConfigured() ? 'Ganti link atau nama channel YouTube' : 'Link atau nama channel YouTube'"
+                            :value="$youtubeChannel?->channel_input"
+                            :show-optional="false"
+                            placeholder="Contoh: https://www.youtube.com/@namachannel"
+                            :hint="$youtubeChannel?->isConfigured() ? 'Biarkan bila masih memakai channel yang sama. Kosongkan lalu simpan jika ingin memutus channel.' : 'Tempel link channel YouTube masjid atau ketik nama channel-nya, lalu tekan tombol Simpan & Ambil Video.'" />
+
+                        <details class="dash-advanced" @if ($channelAdvancedOpen) open @endif>
+                            <summary class="dash-advanced-summary">
+                                <span>Pengaturan tambahan</span>
+                                <span class="dash-advanced-preview">
+                                    {{ $youtubeChannel?->max_videos ?? 12 }} video · {{ $currentChannelCategoryName }} · {{ $currentChannelStatusLabel }}
+                                </span>
+                            </summary>
+                            <div class="dash-advanced-body dash-grid-six">
+                                <x-dashboard.field bag="youtube-channel" name="max_videos" label="Jumlah video terbaru" type="select"
+                                    :options="$limitOptions" :value="$youtubeChannel?->max_videos ?? 12" required class="dash-span-2" />
+                                <x-dashboard.field bag="youtube-channel" name="default_category_id" label="Kategori otomatis" type="select"
+                                    :options="$categoryOptions" :value="$youtubeChannel?->default_category_id" class="dash-span-2" />
+                                <x-dashboard.field bag="youtube-channel" name="default_status" label="Status video baru" type="select"
+                                    :options="$statusOptions" :value="$youtubeChannel?->default_status?->value ?? 'published'" required class="dash-span-2" />
+
+                                <div class="dash-channel-toggles dash-span-full">
+                                    <label class="dash-inline-check">
+                                        <input type="hidden" name="skip_shorts" value="0">
+                                        <input type="checkbox" name="skip_shorts" value="1" @checked($skipShortsChecked)>
+                                        Lewati video pendek (YouTube Shorts di bawah 1 menit)
+                                    </label>
+                                    <label class="dash-inline-check">
+                                        <input type="hidden" name="auto_sync" value="0">
+                                        <input type="checkbox" name="auto_sync" value="1" @checked($autoSyncChecked)>
+                                        Perbarui video otomatis secara berkala
+                                    </label>
+                                </div>
+                            </div>
+                        </details>
+
+                        <div class="dash-video-hub-actions">
+                            <button type="submit" name="sync_now" value="1" class="dash-button dash-button-primary dash-button-lg">
+                                Simpan &amp; Ambil Video
+                            </button>
+                            <button type="submit" class="dash-button dash-button-ghost">Simpan pengaturan saja</button>
+                        </div>
+                    </form>
+                </div>
+
+                {{-- Mode 2: Tambah 1 Video Saja --}}
+                <div id="panel-video-single" role="tabpanel" aria-labelledby="tab-video-single"
+                    class="dash-video-hub-body" x-show="mode === 'single'" @if ($defaultVideoMode !== 'single') x-cloak @endif>
+                    <form method="POST" action="{{ route('dashboard.galeri.videos.store') }}" class="dash-item-form dash-grid-six"
+                        x-data="youtubeAutofill(@js(route('dashboard.galeri.videos.lookup')))" @change="lookup($event)">
+                        @csrf
+
+                        <x-dashboard.field bag="video-new" name="youtube_url" label="Link video YouTube" type="url"
+                            placeholder="Tempel link video di sini, contoh: https://youtu.be/..." required class="dash-span-full"
+                            hint="Buka video di YouTube → tekan Bagikan → pilih Salin, lalu tempel di sini. Judul &amp; durasi akan terisi otomatis." />
+
+                        <p class="dash-autofill-banner dash-span-full" x-show="status" x-text="status" role="status" x-cloak></p>
+
+                        <x-dashboard.field bag="video-new" name="category_id" label="Kategori" type="select"
+                            :options="$categoryOptions" class="dash-span-3" />
+                        <x-dashboard.field bag="video-new" name="speaker" label="Nama pemateri / ustadz"
+                            placeholder="Contoh: Ust. Ahmad" class="dash-span-3" />
+
+                        <details class="dash-advanced dash-span-full" @if ($singleAdvancedOpen) open @endif>
+                            <summary class="dash-advanced-summary">
+                                <span>Ubah judul, tanggal, atau keterangan (opsional)</span>
+                                <span class="dash-advanced-preview">Boleh dilewati · judul &amp; durasi terisi otomatis</span>
+                            </summary>
+                            <div class="dash-advanced-body dash-grid-six">
+                                <x-dashboard.field bag="video-new" name="title" label="Judul video"
+                                    placeholder="Otomatis dari YouTube" class="dash-span-full" />
+                                <x-dashboard.field bag="video-new" name="date" label="Tanggal" type="date" class="dash-span-2" />
+                                <x-dashboard.field bag="video-new" name="duration" label="Durasi" placeholder="Otomatis" class="dash-span-2" />
+                                <x-dashboard.field bag="video-new" name="status" label="Status" type="select"
+                                    :options="$statusOptions" value="published" required class="dash-span-2" />
+                                <x-dashboard.field bag="video-new" name="description" label="Keterangan singkat"
+                                    type="textarea" rows="2" class="dash-span-full" />
+                            </div>
+                        </details>
+
+                        <div class="dash-video-hub-actions dash-span-full">
+                            <button type="submit" class="dash-button dash-button-primary dash-button-lg" :disabled="busy">
+                                Tambah Video
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </section>
 
         {{-- Artikel --}}
@@ -229,18 +415,28 @@
 
             <form method="POST" action="{{ route('dashboard.galeri.articles.store') }}" enctype="multipart/form-data" class="dash-add" x-data="photoUpload()">
                 @csrf
-                <h3>Tulis artikel</h3>
-                <div class="dash-item-form dash-grid-six">
-                    <x-dashboard.field bag="article-new" name="title" label="Judul artikel" required class="dash-span-3" />
-                    <x-dashboard.field bag="article-new" name="author" label="Penulis" placeholder="Takmir Masjid Nurul Haqq" class="dash-span-2" />
-                    <x-dashboard.field bag="article-new" name="category" label="Kategori" placeholder="Kegiatan" />
-                    <x-dashboard.photo-field bag="article-new" name="cover_image" label="Foto sampul" class="dash-span-4" />
-                    <x-dashboard.field bag="article-new" name="published_at" label="Tanggal terbit" type="date" />
-                    <x-dashboard.field bag="article-new" name="status" label="Status" type="select" :options="$statusOptions" value="draft" required />
-                    <x-dashboard.field bag="article-new" name="excerpt" label="Ringkasan" type="textarea" rows="2" class="dash-span-full" />
-                    <x-dashboard.field bag="article-new" name="body" label="Isi artikel" type="textarea" rows="8" required class="dash-span-full" />
+                <h3>Tulis artikel baru</h3>
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="article-new" name="title" label="Judul artikel" placeholder="Contoh: Kajian Adab Menuntut Ilmu" required class="dash-span-full" />
+                    <x-dashboard.field bag="article-new" name="author" label="Nama penulis" placeholder="Contoh: Takmir Masjid Nurul Haqq" />
+                    <x-dashboard.field bag="article-new" name="status" label="Status terbit" type="select" :options="$statusOptions" value="draft" required />
+                    <x-dashboard.photo-field bag="article-new" name="cover_image" label="Foto sampul" class="dash-span-full" />
+                    <x-dashboard.field bag="article-new" name="body" label="Isi artikel" type="textarea" rows="8" required class="dash-span-full"
+                        hint="Pisahkan paragraf dengan menekan Enter 2 kali." />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('article-new')->hasAny(['category', 'published_at', 'excerpt'])) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Kategori, tanggal, &amp; ringkasan (opsional)</span>
+                            <span class="dash-advanced-preview">Boleh dilewati</span>
+                        </summary>
+                        <div class="dash-advanced-body dash-grid-two">
+                            <x-dashboard.field bag="article-new" name="category" label="Kategori" placeholder="Contoh: Kegiatan" />
+                            <x-dashboard.field bag="article-new" name="published_at" label="Tanggal terbit" type="date" />
+                            <x-dashboard.field bag="article-new" name="excerpt" label="Ringkasan singkat" type="textarea" rows="2" class="dash-span-full"
+                                hint="Bila dikosongkan, otomatis diambil dari awal isi artikel." />
+                        </div>
+                    </details>
                     <div class="dash-item-actions dash-actions-row">
-                        <button type="submit" class="dash-button dash-button-secondary" :disabled="busy">Simpan artikel</button>
+                        <button type="submit" class="dash-button dash-button-primary dash-button-lg" :disabled="busy">Simpan Artikel</button>
                     </div>
                 </div>
             </form>
@@ -252,6 +448,11 @@
                 <h2 id="kategori-title">Kategori</h2>
                 <p>Kategori album dan video, tampil sebagai pilihan filter di halaman Galeri. Kategori yang belum punya konten terbit tidak ditampilkan.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Daftar kategori</h3>
+                <span class="dash-count-pill">{{ $categories->count() }} kategori</span>
+            </div>
 
             <div class="dash-list">
                 @forelse ($categories as $category)
@@ -269,17 +470,25 @@
                             :label="'kategori “'.$category->name.'” (album dan videonya tetap ada, menjadi tanpa kategori)'" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada kategori. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada kategori. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.galeri.categories.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah kategori</h3>
-                <div class="dash-item-form dash-grid-faq">
-                    <x-dashboard.field bag="category-new" name="name" label="Nama kategori" placeholder="Hari besar Islam" required />
-                    <x-dashboard.field bag="category-new" name="sort_order" label="Urutan" type="number" placeholder="Otomatis" :show-optional="false" />
-                    <x-dashboard.item-actions submit-label="Tambah" />
+                <h3>Tambah kategori baru</h3>
+                <div class="dash-item-form">
+                    <x-dashboard.field bag="category-new" name="name" label="Nama kategori" placeholder="Contoh: Hari besar Islam" required />
+                    <details class="dash-advanced" @if ($errors->getBag('category-new')->has('sort_order')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Atur urutan tampilan (opsional)</span>
+                            <span class="dash-advanced-preview">Otomatis di urutan terakhir</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="category-new" name="sort_order" label="Nomor urutan" type="number" placeholder="Kosongkan untuk otomatis" :show-optional="false" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Kategori" class="dash-actions-row" />
                 </div>
             </form>
         </section>

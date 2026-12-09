@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', $album->title.' — Galeri')
+@section('title', $album->title.' - Galeri')
 @section('breadcrumb', 'Galeri & Media › Album')
 @section('preview-url', $album->status === \App\Enums\PublicationStatus::Published && $album->photos()->exists() ? route('galeri.album', $album) : route('galeri'))
 
@@ -57,16 +57,16 @@
                 class="dash-add dash-upload-box" x-data="multiPhotoUpload({ max: {{ GalleryPhotoController::MAX_PER_UPLOAD }} })"
                 @submit="if (busy || blocked) $event.preventDefault()">
                 @csrf
-                <h3>Unggah foto</h3>
+                <h3>Unggah foto ke album ini</h3>
                 <div @class(['dash-field', 'has-error' => $uploadError])>
-                    <label for="photo-new-photos">Pilih foto</label>
+                    <label for="photo-new-photos">Pilih beberapa foto sekaligus</label>
                     <input id="photo-new-photos" name="photos[]" type="file" multiple accept="image/jpeg,image/png,image/webp"
                         @change="pick($event)" required
                         @if ($uploadError) aria-invalid="true" @endif aria-describedby="photo-new-photos-hint">
                     <p class="dash-hint" id="photo-new-photos-hint">
                         <span x-show="busy">Memproses foto…</span>
                         <span x-show="!busy && message" x-text="message" :class="{ 'dash-error': blocked }"></span>
-                        <span x-show="!busy && !message">JPG, PNG, atau WebP. Foto dari iPhone (HEIC) ubah dulu ke JPG.</span>
+                        <span x-show="!busy && !message">Pilih foto dari HP atau komputer (format JPG/PNG). Foto besar otomatis diperkecil.</span>
                     </p>
                     @if ($uploadError)
                         <p class="dash-error">{{ $uploadError }}</p>
@@ -77,14 +77,18 @@
                         <li><img :src="item.url" alt=""></li>
                     </template>
                 </ul>
-                <div class="dash-item-actions">
-                    <button type="submit" class="dash-button dash-button-primary" :disabled="busy || blocked">Unggah foto</button>
+                <div class="dash-item-actions dash-actions-row">
+                    <button type="submit" class="dash-button dash-button-primary dash-button-lg" :disabled="busy || blocked">Unggah Foto</button>
                 </div>
             </form>
 
             @if ($photos->isEmpty())
-                <p class="dash-empty dash-empty-spaced">Album ini belum berisi foto.</p>
+                <p class="dash-empty dash-empty-spaced">Album ini belum berisi foto. Pilih foto lewat kotak hijau di atas.</p>
             @else
+                <div class="dash-list-heading" style="margin-top: 20px;">
+                    <h3>Foto di album ini</h3>
+                    <span class="dash-count-pill">{{ $photos->count() }} foto</span>
+                </div>
                 <ul class="dash-photo-grid">
                     @foreach ($photos as $photo)
                         @php

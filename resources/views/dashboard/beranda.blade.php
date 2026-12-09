@@ -33,11 +33,22 @@
             'link' => 'Kelola Program TPQ',
         ],
         [
-            'title' => 'ZISWAF, Galeri, dan Kontak',
-            'text' => 'Belum bisa dikelola. Bagian ini akan terhubung saat modul ZISWAF, Galeri, dan Kontak selesai.',
-            'route' => null,
-            'link' => null,
-            'pending' => true,
+            'title' => 'ZISWAF & Laporan Keuangan',
+            'text' => 'Rekening donasi, QRIS, jenis dana, dan laporan kas masjid.',
+            'route' => 'dashboard.ziswaf',
+            'link' => 'Kelola ZISWAF',
+        ],
+        [
+            'title' => 'Galeri Foto, Video & Artikel',
+            'text' => 'Album kegiatan, sinkronisasi video YouTube, dan tulisan jamaah.',
+            'route' => 'dashboard.galeri',
+            'link' => 'Kelola Galeri & Media',
+        ],
+        [
+            'title' => 'Alamat & Kontak Pengurus',
+            'text' => 'Alamat masjid, peta lokasi, dan nomor WhatsApp takmir.',
+            'route' => 'dashboard.kontak',
+            'link' => 'Kelola Kontak',
         ],
     ];
 @endphp
@@ -85,42 +96,58 @@
                 @method('PUT')
 
                 <fieldset class="dash-fieldset">
-                    <legend>Teks</legend>
-                    <x-dashboard.field bag="hero" name="hero_eyebrow" label="Label kecil di atas judul" :value="$hero?->hero_eyebrow" placeholder="MASJID · YAYASAN NURUL HAQQ" />
-                    <x-dashboard.field bag="hero" name="hero_title" label="Judul" type="textarea" rows="2" :value="$hero?->hero_title" required
-                        hint="Tekan Enter untuk memindahkan kata ke baris berikutnya." />
-                    <x-dashboard.field bag="hero" name="hero_description" label="Deskripsi" type="textarea" rows="3" :value="$hero?->hero_description" />
+                    <legend>Judul &amp; kalimat pembuka</legend>
+                    <x-dashboard.field bag="hero" name="hero_title" label="Judul utama di Beranda" type="textarea" rows="2" :value="$hero?->hero_title" required
+                        hint="Tekan Enter bila ingin memindahkan kata ke baris berikutnya." />
+                    <x-dashboard.field bag="hero" name="hero_description" label="Kalimat pengantar" type="textarea" rows="3" :value="$hero?->hero_description" />
+                    <details class="dash-advanced" @if ($errorBag->has('hero_eyebrow')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Label kecil di atas judul (opsional)</span>
+                            <span class="dash-advanced-preview">{{ $hero?->hero_eyebrow ?: 'Belum diisi' }}</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="hero" name="hero_eyebrow" label="Tulisan kecil di atas judul" :value="$hero?->hero_eyebrow" placeholder="MASJID · YAYASAN NURUL HAQQ" />
+                        </div>
+                    </details>
                 </fieldset>
 
                 <fieldset class="dash-fieldset">
-                    <legend>Ayat di kartu foto</legend>
+                    <legend>Ayat Al-Qur’an di kartu foto</legend>
                     <x-dashboard.field bag="hero" name="hero_arabic_text" label="Teks Arab" type="textarea" rows="2" :value="$hero?->hero_arabic_text" class="dash-field-arabic" />
                     <x-dashboard.field bag="hero" name="hero_translation" label="Terjemahan" type="textarea" rows="2" :value="$hero?->hero_translation" />
-                    <x-dashboard.field bag="hero" name="hero_citation" label="Sumber ayat" :value="$hero?->hero_citation" placeholder="QS. AT-TAUBAH: 18" />
+                    <x-dashboard.field bag="hero" name="hero_citation" label="Nama surat &amp; ayat" :value="$hero?->hero_citation" placeholder="QS. AT-TAUBAH: 18" />
                 </fieldset>
 
                 <fieldset class="dash-fieldset">
-                    <legend>Foto</legend>
+                    <legend>Foto utama masjid</legend>
                     <div class="dash-hero-photo">
                         <figure class="dash-hero-current">
                             @if ($hero?->heroImage)
                                 <img src="{{ $hero->heroImage->url() }}" alt="{{ $hero->heroImage->alt ?: 'Foto hero saat ini' }}">
-                                <figcaption>Foto unggahan saat ini</figcaption>
+                                <figcaption>Foto yang sedang dipakai</figcaption>
                             @else
                                 <img src="{{ asset(\App\Models\HomePage::DEFAULT_HERO_IMAGE) }}" alt="{{ \App\Models\HomePage::DEFAULT_HERO_ALT }}">
                                 <figcaption>Foto bawaan</figcaption>
                             @endif
                         </figure>
                         <div class="dash-hero-photo-fields">
-                            <x-dashboard.photo-field bag="hero" name="hero_image" label="Ganti foto"
-                                hint="JPG, PNG, atau WebP. Sebaiknya foto mendatar; bagian atas foto tampil melengkung." />
-                            <x-dashboard.field bag="hero" name="hero_image_alt" label="Keterangan foto" :value="$hero?->heroImage?->alt"
-                                hint="Dibacakan untuk pengunjung tunanetra. Contoh: Pintu masuk Masjid Nurul Haqq pada malam hari." />
+                            <x-dashboard.photo-field bag="hero" name="hero_image" label="Pilih foto baru"
+                                hint="Sebaiknya foto mendatar (landscape). Bagian atas foto akan tampil melengkung." />
+                            <details class="dash-advanced" @if ($errorBag->has('hero_image_alt')) open @endif>
+                                <summary class="dash-advanced-summary">
+                                    <span>Keterangan foto (opsional)</span>
+                                    <span class="dash-advanced-preview">Boleh dilewati</span>
+                                </summary>
+                                <div class="dash-advanced-body">
+                                    <x-dashboard.field bag="hero" name="hero_image_alt" label="Penjelasan singkat isi foto" :value="$hero?->heroImage?->alt"
+                                        hint="Contoh: Pintu masuk Masjid Nurul Haqq pada malam hari." />
+                                </div>
+                            </details>
                             @if ($hero?->heroImage)
                                 <label class="dash-inline-check">
                                     <input type="hidden" name="remove_hero_image" value="0">
                                     <input type="checkbox" name="remove_hero_image" value="1" @checked($removeChecked)>
-                                    Kembali ke foto bawaan (foto unggahan akan dihapus)
+                                    Kembali ke foto bawaan (hapus foto unggahan ini)
                                 </label>
                             @endif
                         </div>
@@ -128,7 +155,7 @@
                 </fieldset>
 
                 <div class="dash-form-actions">
-                    <button type="submit" class="dash-button dash-button-primary" :disabled="busy">Simpan bagian pembuka</button>
+                    <button type="submit" class="dash-button dash-button-primary dash-button-lg" :disabled="busy">Simpan Bagian Pembuka</button>
                 </div>
             </form>
         </section>

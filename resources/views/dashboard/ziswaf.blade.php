@@ -124,7 +124,7 @@
                 </fieldset>
 
                 <div class="dash-form-actions">
-                    <button type="submit" class="dash-button dash-button-primary" :disabled="busy">Simpan informasi ZISWAF</button>
+                    <button type="submit" class="dash-button dash-button-primary dash-button-lg" :disabled="busy">Simpan Informasi ZISWAF</button>
                 </div>
             </form>
         </section>
@@ -135,6 +135,11 @@
                 <h2 id="jenis-dana-title">Jenis dana</h2>
                 <p>Kartu “Pilih jenis dana” di halaman ZISWAF dan Beranda. Jenis dana yang disembunyikan tidak tampil di situs.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Daftar jenis dana</h3>
+                <span class="dash-count-pill">{{ $funds->count() }} jenis</span>
+            </div>
 
             <div class="dash-list">
                 @forelse ($funds as $fund)
@@ -153,20 +158,28 @@
                         <x-dashboard.delete-form :id="'hapus-'.$bag" :action="route('dashboard.ziswaf.funds.destroy', $fund)" :label="'jenis dana “'.$fund->name.'”'" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada jenis dana. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada jenis dana. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.ziswaf.funds.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah jenis dana</h3>
-                <div class="dash-item-form dash-grid-fund">
-                    <x-dashboard.field bag="fund-new" name="name" label="Nama jenis dana" placeholder="Wakaf" required />
+                <h3>Tambah jenis dana baru</h3>
+                <div class="dash-item-form dash-grid-three">
+                    <x-dashboard.field bag="fund-new" name="name" label="Nama jenis dana" placeholder="Contoh: Wakaf" required />
                     <x-dashboard.field bag="fund-new" name="icon" label="Ikon" type="select" :options="$iconOptions" />
-                    <x-dashboard.field bag="fund-new" name="sort_order" label="Urutan" type="number" placeholder="Otomatis" :show-optional="false" />
                     <x-dashboard.visibility bag="fund-new" />
                     <x-dashboard.field bag="fund-new" name="description" label="Keterangan singkat" class="dash-span-full" />
-                    <x-dashboard.item-actions submit-label="Tambah" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('fund-new')->has('sort_order')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Atur urutan tampilan (opsional)</span>
+                            <span class="dash-advanced-preview">Otomatis di urutan terakhir</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="fund-new" name="sort_order" label="Nomor urutan" type="number" placeholder="Kosongkan untuk otomatis" :show-optional="false" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Jenis Dana" class="dash-actions-row" />
                 </div>
             </form>
         </section>
@@ -177,6 +190,11 @@
                 <h2 id="program-title">Program sedekah</h2>
                 <p>Kategori penyaluran sedekah, mis. Peduli Palestina, Anak Yatim, dan Kotak Ambulans.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Daftar program sedekah</h3>
+                <span class="dash-count-pill">{{ $programs->count() }} program</span>
+            </div>
 
             <div class="dash-list">
                 @forelse ($programs as $program)
@@ -194,19 +212,27 @@
                         <x-dashboard.delete-form :id="'hapus-'.$bag" :action="route('dashboard.ziswaf.programs.destroy', $program)" :label="'program “'.$program->title.'”'" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada program sedekah. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada program sedekah. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.ziswaf.programs.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah program</h3>
-                <div class="dash-item-form dash-grid-program">
-                    <x-dashboard.field bag="program-new" name="title" label="Nama program" placeholder="Anak Yatim" required />
-                    <x-dashboard.field bag="program-new" name="sort_order" label="Urutan" type="number" placeholder="Otomatis" :show-optional="false" />
+                <h3>Tambah program sedekah</h3>
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="program-new" name="title" label="Nama program" placeholder="Contoh: Santunan Anak Yatim" required />
                     <x-dashboard.visibility bag="program-new" />
-                    <x-dashboard.field bag="program-new" name="description" label="Keterangan" type="textarea" rows="2" class="dash-span-full" />
-                    <x-dashboard.item-actions submit-label="Tambah" />
+                    <x-dashboard.field bag="program-new" name="description" label="Keterangan singkat" type="textarea" rows="2" class="dash-span-full" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('program-new')->has('sort_order')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Atur urutan tampilan (opsional)</span>
+                            <span class="dash-advanced-preview">Otomatis di urutan terakhir</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="program-new" name="sort_order" label="Nomor urutan" type="number" placeholder="Kosongkan untuk otomatis" :show-optional="false" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Program" class="dash-actions-row" />
                 </div>
             </form>
         </section>
@@ -217,6 +243,11 @@
                 <h2 id="kontak-title">Kontak konfirmasi</h2>
                 <p>Pengurus yang menerima konfirmasi donasi. Nomornya menjadi tombol WhatsApp di halaman ZISWAF dan Beranda.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Daftar kontak konfirmasi</h3>
+                <span class="dash-count-pill">{{ $contacts->count() }} kontak</span>
+            </div>
 
             <div class="dash-list">
                 @forelse ($contacts as $contact)
@@ -234,19 +265,27 @@
                         <x-dashboard.delete-form :id="'hapus-'.$bag" :action="route('dashboard.ziswaf.contacts.destroy', $contact)" :label="'kontak '.$contact->name" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada kontak konfirmasi. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada kontak konfirmasi. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.ziswaf.contacts.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah kontak</h3>
-                <div class="dash-item-form dash-grid-contact">
-                    <x-dashboard.field bag="contact-new" name="name" label="Nama" placeholder="Gatot Bambang" required />
-                    <x-dashboard.field bag="contact-new" name="role" label="Jabatan" placeholder="Sekretaris Takmir" />
-                    <x-dashboard.field bag="contact-new" name="phone" label="Nomor WhatsApp" type="tel" placeholder="0812-3028-185" required />
-                    <x-dashboard.field bag="contact-new" name="sort_order" label="Urutan" type="number" placeholder="Otomatis" :show-optional="false" />
-                    <x-dashboard.item-actions submit-label="Tambah" />
+                <h3>Tambah kontak konfirmasi</h3>
+                <div class="dash-item-form dash-grid-three">
+                    <x-dashboard.field bag="contact-new" name="name" label="Nama pengurus" placeholder="Contoh: Pak Gatot Bambang" required />
+                    <x-dashboard.field bag="contact-new" name="role" label="Jabatan" placeholder="Contoh: Sekretaris Takmir" />
+                    <x-dashboard.field bag="contact-new" name="phone" label="Nomor WhatsApp" type="tel" placeholder="Contoh: 0812-3028-185" required />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('contact-new')->has('sort_order')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Atur urutan tampilan (opsional)</span>
+                            <span class="dash-advanced-preview">Otomatis di urutan terakhir</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="contact-new" name="sort_order" label="Nomor urutan" type="number" placeholder="Kosongkan untuk otomatis" :show-optional="false" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Kontak" class="dash-actions-row" />
                 </div>
             </form>
         </section>
@@ -258,27 +297,40 @@
                 <p>Unggah laporan dalam bentuk PDF. Hanya laporan berstatus Terbit yang tampil dan bisa diunduh jamaah; laporan terbaru tampil paling atas.</p>
             </header>
 
+            <form method="POST" action="{{ route('dashboard.ziswaf.reports.store') }}" enctype="multipart/form-data" class="dash-add" style="margin-top: 0; margin-bottom: 18px;">
+                @csrf
+                <h3>Unggah laporan keuangan baru (PDF)</h3>
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="report-new" name="title" label="Judul laporan" placeholder="Contoh: Laporan kas pekan ke-4 November 2026" required class="dash-span-full" />
+                    <x-dashboard.field bag="report-new" name="category" label="Jenis laporan" type="select" :options="$categoryOptions" required />
+                    <x-dashboard.field bag="report-new" name="report_date" label="Tanggal laporan" type="date" :value="now('Asia/Jakarta')->toDateString()" required />
+                    <x-dashboard.file-field bag="report-new" label="Pilih file laporan (PDF)" required class="dash-span-full" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('report-new')->hasAny(['status', 'description'])) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Status &amp; keterangan tambahan (opsional)</span>
+                            <span class="dash-advanced-preview">Langsung Terbit</span>
+                        </summary>
+                        <div class="dash-advanced-body dash-grid-two">
+                            <x-dashboard.field bag="report-new" name="status" label="Status" type="select" :options="$statusOptions" value="published" required />
+                            <x-dashboard.field bag="report-new" name="description" label="Keterangan singkat" type="textarea" rows="2" class="dash-span-full" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Unggah Laporan" class="dash-actions-row" />
+                </div>
+            </form>
+
+            <div class="dash-list-heading">
+                <h3>Laporan tersimpan</h3>
+                <span class="dash-count-pill">{{ $reports->count() }} laporan</span>
+            </div>
+
             <div class="dash-list">
                 @forelse ($reports as $report)
                     @include('dashboard.partials.report-item', ['report' => $report, 'categoryOptions' => $categoryOptions, 'statusOptions' => $statusOptions])
                 @empty
-                    <p class="dash-empty">Belum ada laporan keuangan. Unggah lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada laporan keuangan. Unggah laporan pertama lewat kotak hijau di atas.</p>
                 @endforelse
             </div>
-
-            <form method="POST" action="{{ route('dashboard.ziswaf.reports.store') }}" enctype="multipart/form-data" class="dash-add">
-                @csrf
-                <h3>Unggah laporan</h3>
-                <div class="dash-item-form dash-grid-six">
-                    <x-dashboard.field bag="report-new" name="title" label="Judul laporan" placeholder="Laporan kas pekan ke-4 November 2026" required class="dash-span-3" />
-                    <x-dashboard.field bag="report-new" name="category" label="Kategori" type="select" :options="$categoryOptions" required />
-                    <x-dashboard.field bag="report-new" name="report_date" label="Tanggal laporan" type="date" :value="now('Asia/Jakarta')->toDateString()" required />
-                    <x-dashboard.field bag="report-new" name="status" label="Status" type="select" :options="$statusOptions" value="published" required />
-                    <x-dashboard.file-field bag="report-new" required class="dash-span-3" />
-                    <x-dashboard.field bag="report-new" name="description" label="Keterangan" type="textarea" rows="1" class="dash-span-3" />
-                    <x-dashboard.item-actions submit-label="Unggah laporan" class="dash-actions-row" />
-                </div>
-            </form>
         </section>
     </div>
 @endsection

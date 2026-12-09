@@ -35,7 +35,7 @@
                 @empty
                     <span class="prayer-led-chip">
                         <span class="prayer-led-label">Jadwal sholat</span>
-                        <strong class="prayer-led-time">Masjid Jami Nurul Haqq</strong>
+                        <strong class="prayer-led-time">Masjid Nurul Haqq</strong>
                     </span>
                     <span class="prayer-led-sep" aria-hidden="true">|</span>
                 @endforelse

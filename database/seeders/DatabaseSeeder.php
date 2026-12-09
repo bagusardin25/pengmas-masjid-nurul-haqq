@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             TpqPageSeeder::class,
             ZiswafPageSeeder::class,
             GalleryPageSeeder::class,
+            YoutubeChannelSeeder::class,
             ContactSettingSeeder::class,
         ]);
     }

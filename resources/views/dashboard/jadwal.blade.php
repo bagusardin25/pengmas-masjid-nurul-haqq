@@ -77,7 +77,7 @@
                 </fieldset>
 
                 <div class="dash-form-actions">
-                    <button type="submit" class="dash-button dash-button-primary">Simpan teks halaman</button>
+                    <button type="submit" class="dash-button dash-button-primary dash-button-lg">Simpan Teks Halaman</button>
                 </div>
             </form>
         </section>
@@ -88,6 +88,11 @@
                 <h2 id="rutin-title">Kegiatan rutin</h2>
                 <p>Kegiatan tetap seperti sholat berjamaah. Pilih mana yang juga tampil di Beranda.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Daftar kegiatan rutin</h3>
+                <span class="dash-count-pill">{{ $routines->count() }} kegiatan</span>
+            </div>
 
             <div class="dash-list">
                 @forelse ($routines as $routine)
@@ -100,26 +105,34 @@
                             <x-dashboard.field :bag="$bag" name="schedule" label="Keterangan" :value="$routine->schedule" />
                             <x-dashboard.field :bag="$bag" name="badge" label="Label waktu" :value="$routine->badge" />
                             <x-dashboard.field :bag="$bag" name="sort_order" label="Urutan" type="number" :value="$routine->sort_order" :show-optional="false" />
-                            <x-dashboard.visibility :bag="$bag" name="show_on_home" label="Di Beranda" off-text="Tidak" :checked="$routine->show_on_home" />
+                            <x-dashboard.visibility :bag="$bag" name="show_on_home" label="Tampil di Beranda" off-text="Tidak" :checked="$routine->show_on_home" />
                             <x-dashboard.item-actions :delete-form="'hapus-'.$bag" :label="'kegiatan “'.$routine->title.'”'" />
                         </form>
                         <x-dashboard.delete-form :id="'hapus-'.$bag" :action="route('dashboard.jadwal.routines.destroy', $routine)" :label="'kegiatan “'.$routine->title.'”'" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada kegiatan rutin. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada kegiatan rutin. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.jadwal.routines.store') }}" class="dash-add">
                 @csrf
                 <h3>Tambah kegiatan rutin</h3>
-                <div class="dash-item-form dash-grid-routine">
-                    <x-dashboard.field bag="routine-new" name="title" label="Nama kegiatan" placeholder="Sholat fardhu berjamaah" required />
-                    <x-dashboard.field bag="routine-new" name="schedule" label="Keterangan" placeholder="Imam rawatib bergiliran" />
-                    <x-dashboard.field bag="routine-new" name="badge" label="Label waktu" placeholder="5 waktu sehari" />
-                    <x-dashboard.field bag="routine-new" name="sort_order" label="Urutan" type="number" placeholder="Otomatis" :show-optional="false" />
-                    <x-dashboard.visibility bag="routine-new" name="show_on_home" label="Di Beranda" off-text="Tidak" :checked="true" />
-                    <x-dashboard.item-actions submit-label="Tambah" />
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="routine-new" name="title" label="Nama kegiatan" placeholder="Contoh: Sholat fardhu berjamaah" required />
+                    <x-dashboard.field bag="routine-new" name="badge" label="Waktu singkat" placeholder="Contoh: 5 waktu sehari" />
+                    <x-dashboard.field bag="routine-new" name="schedule" label="Keterangan" placeholder="Contoh: Imam rawatib bergiliran" />
+                    <x-dashboard.visibility bag="routine-new" name="show_on_home" label="Tampil di Beranda" off-text="Tidak" :checked="true" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('routine-new')->has('sort_order')) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Atur urutan tampilan (opsional)</span>
+                            <span class="dash-advanced-preview">Otomatis di urutan terakhir</span>
+                        </summary>
+                        <div class="dash-advanced-body">
+                            <x-dashboard.field bag="routine-new" name="sort_order" label="Nomor urutan" type="number" placeholder="Kosongkan untuk otomatis" :show-optional="false" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Kegiatan" class="dash-actions-row" />
                 </div>
             </form>
         </section>
@@ -128,8 +141,13 @@
         <section id="kitab" class="dash-panel" aria-labelledby="kitab-title">
             <header class="dash-panel-header">
                 <h2 id="kitab-title">Ngaji kitab</h2>
-                <p>Satu baris untuk satu hari. Kitab yang diajarkan di dua hari ditulis dua baris dengan nama yang sama, nanti tampil jadi satu di Beranda.</p>
+                <p>Satu baris untuk satu hari. Bila kitab yang sama diajarkan di dua hari, buat dua baris dengan nama kitab yang sama.</p>
             </header>
+
+            <div class="dash-list-heading">
+                <h3>Daftar jadwal ngaji kitab</h3>
+                <span class="dash-count-pill">{{ $kitabSchedules->count() }} jadwal</span>
+            </div>
 
             <div class="dash-list">
                 @forelse ($kitabSchedules as $kitab)
@@ -149,21 +167,29 @@
                         <x-dashboard.delete-form :id="'hapus-'.$bag" :action="route('dashboard.jadwal.kitab.destroy', $kitab)" :label="'jadwal “'.$kitab->title.'” hari '.$kitab->day->label()" />
                     </div>
                 @empty
-                    <p class="dash-empty">Belum ada jadwal ngaji kitab. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada jadwal ngaji kitab. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.jadwal.kitab.store') }}" class="dash-add">
                 @csrf
                 <h3>Tambah jadwal ngaji kitab</h3>
-                <div class="dash-item-form dash-grid-six">
-                    <x-dashboard.field bag="kitab-new" name="title" label="Nama kitab" placeholder="Ngaji Kitab Irsyadul Ibad" required class="dash-span-2" />
-                    <x-dashboard.field bag="kitab-new" name="speaker" label="Pengajar" placeholder="Ust. Ainur Rofiq Muslimin" required class="dash-span-2" />
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="kitab-new" name="title" label="Nama kitab" placeholder="Contoh: Ngaji Kitab Irsyadul Ibad" required />
+                    <x-dashboard.field bag="kitab-new" name="speaker" label="Nama pengajar / ustadz" placeholder="Contoh: Ust. Ainur Rofiq Muslimin" required />
                     <x-dashboard.field bag="kitab-new" name="day" label="Hari" type="select" :options="$dayOptions" required />
-                    <x-dashboard.field bag="kitab-new" name="sort_order" label="Urutan" type="number" placeholder="Otomatis" :show-optional="false" />
-                    <x-dashboard.field bag="kitab-new" name="time" label="Waktu" placeholder="Ba'da Maghrib" required class="dash-span-2" />
-                    <x-dashboard.field bag="kitab-new" name="location" label="Tempat" class="dash-span-2" />
-                    <x-dashboard.item-actions submit-label="Tambah" class="dash-span-2" />
+                    <x-dashboard.field bag="kitab-new" name="time" label="Waktu" placeholder="Contoh: Ba'da Maghrib" required />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('kitab-new')->hasAny(['location', 'sort_order'])) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Tempat &amp; urutan (opsional)</span>
+                            <span class="dash-advanced-preview">Boleh dilewati</span>
+                        </summary>
+                        <div class="dash-advanced-body dash-grid-two">
+                            <x-dashboard.field bag="kitab-new" name="location" label="Tempat" placeholder="Contoh: Ruang utama masjid" />
+                            <x-dashboard.field bag="kitab-new" name="sort_order" label="Nomor urutan" type="number" placeholder="Kosongkan untuk otomatis" :show-optional="false" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Jadwal Kitab" class="dash-actions-row" />
                 </div>
             </form>
         </section>
@@ -172,31 +198,43 @@
         <section id="agenda" class="dash-panel" aria-labelledby="agenda-title">
             <header class="dash-panel-header">
                 <h2 id="agenda-title">Agenda &amp; sholat Jumat</h2>
-                <p>Agenda berstatus Terbit tampil di halaman Jadwal, dan yang paling dekat tampil di Beranda. Jadwal khotib Jumat dicatat sebagai agenda "Sholat Jumat".</p>
+                <p>Agenda berstatus Terbit tampil di halaman Jadwal dan Beranda. Jadwal khotib Jumat cukup dicatat sebagai agenda “Sholat Jumat”.</p>
             </header>
 
-            <h3 class="dash-subheading">Akan datang ({{ $upcomingAgendas->count() }})</h3>
+            <div class="dash-list-heading">
+                <h3>Agenda yang akan datang</h3>
+                <span class="dash-count-pill">{{ $upcomingAgendas->count() }} agenda</span>
+            </div>
+
             <div class="dash-list">
                 @forelse ($upcomingAgendas as $agenda)
                     @include('dashboard.partials.agenda-item', ['agenda' => $agenda, 'statusOptions' => $statusOptions])
                 @empty
-                    <p class="dash-empty">Belum ada agenda yang akan datang. Tambahkan lewat form di bawah.</p>
+                    <p class="dash-empty">Belum ada agenda yang akan datang. Tambahkan lewat kotak hijau di bawah.</p>
                 @endforelse
             </div>
 
             <form method="POST" action="{{ route('dashboard.jadwal.agendas.store') }}" class="dash-add">
                 @csrf
-                <h3>Tambah agenda</h3>
-                <p class="dash-hint dash-add-hint">Isian awal disiapkan untuk sholat Jumat berikutnya. Ubah nama, waktu, dan tempat bila menambah agenda lain.</p>
-                <div class="dash-item-form dash-grid-six">
-                    <x-dashboard.field bag="agenda-new" name="title" label="Nama agenda" value="Sholat Jumat" required class="dash-span-2" />
+                <h3>Tambah agenda / jadwal khotib Jumat</h3>
+                <p class="dash-add-lead">Sudah disiapkan otomatis untuk Sholat Jumat berikutnya. Cukup isi nama <strong>Khotib / pengisi</strong> lalu tekan <strong>Tambah Agenda</strong> (atau ubah bila ingin membuat agenda lain).</p>
+                <div class="dash-item-form dash-grid-two">
+                    <x-dashboard.field bag="agenda-new" name="title" label="Nama agenda" value="Sholat Jumat" required />
+                    <x-dashboard.field bag="agenda-new" name="speaker" label="Khotib / pengisi" placeholder="Contoh: Ust. Ahmad" />
                     <x-dashboard.field bag="agenda-new" name="date" label="Tanggal" type="date" :value="$suggestedFriday" required />
                     <x-dashboard.field bag="agenda-new" name="time" label="Waktu" value="Waktu Dzuhur" />
-                    <x-dashboard.field bag="agenda-new" name="speaker" label="Khotib / pengisi" placeholder="Ust. ..." class="dash-span-2" />
-                    <x-dashboard.field bag="agenda-new" name="location" label="Tempat" value="Masjid Nurul Haqq" class="dash-span-2" />
-                    <x-dashboard.field bag="agenda-new" name="status" label="Status" type="select" :options="$statusOptions" value="published" required />
-                    <x-dashboard.field bag="agenda-new" name="description" label="Keterangan" type="textarea" rows="1" class="dash-span-3" />
-                    <x-dashboard.item-actions submit-label="Tambah agenda" class="dash-actions-row" />
+                    <details class="dash-advanced dash-span-full" @if ($errors->getBag('agenda-new')->hasAny(['location', 'status', 'description'])) open @endif>
+                        <summary class="dash-advanced-summary">
+                            <span>Tempat, status, &amp; keterangan (opsional)</span>
+                            <span class="dash-advanced-preview">Masjid Nurul Haqq · Langsung Terbit</span>
+                        </summary>
+                        <div class="dash-advanced-body dash-grid-two">
+                            <x-dashboard.field bag="agenda-new" name="location" label="Tempat" value="Masjid Nurul Haqq" />
+                            <x-dashboard.field bag="agenda-new" name="status" label="Status" type="select" :options="$statusOptions" value="published" required />
+                            <x-dashboard.field bag="agenda-new" name="description" label="Keterangan tambahan" type="textarea" rows="2" class="dash-span-full" />
+                        </div>
+                    </details>
+                    <x-dashboard.item-actions submit-label="Tambah Agenda" class="dash-actions-row" />
                 </div>
             </form>
 

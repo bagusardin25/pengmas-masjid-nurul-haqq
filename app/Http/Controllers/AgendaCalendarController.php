@@ -20,7 +20,7 @@ class AgendaCalendarController extends Controller
         abort_unless($agenda->status === PublicationStatus::Published, 404);
 
         $date = CarbonImmutable::parse($agenda->date->toDateString());
-        $summary = $agenda->title.($agenda->speaker ? ' — '.$agenda->speaker : '');
+        $summary = $agenda->title.($agenda->speaker ? ' - '.$agenda->speaker : '');
         $description = implode("\n", array_filter([
             $agenda->time,
             $agenda->speaker ? 'Khotib / pengisi: '.$agenda->speaker : null,

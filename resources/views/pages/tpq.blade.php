@@ -6,11 +6,7 @@
 @php
     $registrationUrl = $tpq?->registrationUrl();
     $whatsappUrl = $tpq?->whatsappUrl();
-    $details = array_filter([
-        'Usia' => $tpq?->info_age_range,
-        'Jadwal' => $tpq?->info_schedule,
-        'Biaya' => $tpq?->info_fee,
-    ]);
+    $hasDetails = filled($tpq?->info_age_range) || $schedules->isNotEmpty() || filled($tpq?->info_fee);
 @endphp
 
 @section('after-header')
@@ -26,7 +22,7 @@
     @if ($pillars->isNotEmpty())
         <section class="section">
             <div class="site-container">
-                <div data-reveal><x-section-heading eyebrow="Program unggulan" title="Belajar mengaji, membangun akhlak" /></div>
+                <div data-reveal><x-section-heading eyebrow="Program unggulan" title="Belajar Mengaji membentuk Akhlakul Kharimah" /></div>
                 <div class="card-grid card-grid-two" data-reveal-group>
                     @foreach ($pillars as $pillar)
                         <article data-reveal class="info-card"><span class="card-icon" aria-hidden="true">{{ $pillar->icon?->glyph() ?? '✓' }}</span><h3>{{ $pillar->title }}</h3>@if ($pillar->description)<p>{{ $pillar->description }}</p>@endif</article>
@@ -40,11 +36,29 @@
         <div class="site-container registration-grid" data-reveal-group>
             <div data-reveal>
                 <x-section-heading eyebrow="Informasi program" title="Kenali program sebelum mendaftar" :description="$tpq?->info_description" />
-                @if ($details)
+                @if ($hasDetails)
                     <dl class="detail-list surface-card">
-                        @foreach ($details as $term => $value)
-                            <div><dt>{{ $term }}</dt><dd>{{ $value }}</dd></div>
-                        @endforeach
+                        @if (filled($tpq?->info_age_range))
+                            <div><dt>Usia</dt><dd>{{ $tpq->info_age_range }}</dd></div>
+                        @endif
+                        @if ($schedules->isNotEmpty())
+                            <div>
+                                <dt>Jadwal</dt>
+                                <dd>
+                                    <ul class="tpq-schedule-list">
+                                        @foreach ($schedules as $schedule)
+                                            <li>
+                                                <strong>{{ $schedule->name }}</strong>
+                                                <span class="tabular-nums">{{ $schedule->label() }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </dd>
+                            </div>
+                        @endif
+                        @if (filled($tpq?->info_fee))
+                            <div><dt>Biaya</dt><dd>{{ $tpq->info_fee }}</dd></div>
+                        @endif
                     </dl>
                 @endif
             </div>

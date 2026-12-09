@@ -29,7 +29,7 @@
     <label for="{{ $id }}">
         {{ $label }}
         @unless ($required || ! $showOptional)
-            <span class="dash-optional">opsional</span>
+            <span class="dash-optional">boleh kosong</span>
         @endunless
     </label>
 

@@ -15,6 +15,10 @@ class GalleryVideo extends Model
     /** @use HasFactory<GalleryVideoFactory> */
     use HasFactory, HasPublicationStatus, HasSortOrder;
 
+    public const SOURCE_MANUAL = 'manual';
+
+    public const SOURCE_CHANNEL = 'channel';
+
     /**
      * @var list<string>
      */
@@ -28,6 +32,7 @@ class GalleryVideo extends Model
         'speaker',
         'date',
         'status',
+        'source',
         'published_at',
         'sort_order',
     ];
@@ -78,6 +83,11 @@ class GalleryVideo extends Model
     public function watchUrl(): string
     {
         return 'https://www.youtube.com/watch?v='.$this->youtube_id;
+    }
+
+    public function isFromChannel(): bool
+    {
+        return $this->source === self::SOURCE_CHANNEL;
     }
 
     /**

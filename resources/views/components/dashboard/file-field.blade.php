@@ -5,7 +5,7 @@
     'label' => 'Berkas PDF',
     'accept' => 'application/pdf,.pdf',
     'required' => false,
-    'hint' => 'Format PDF, maksimal 2 MB.',
+    'hint' => 'Pilih berkas PDF dari HP atau komputer, maksimal 2 MB.',
 ])
 
 @php
@@ -18,7 +18,7 @@
     <label for="{{ $id }}">
         {{ $label }}
         @unless ($required)
-            <span class="dash-optional">opsional</span>
+            <span class="dash-optional">boleh kosong</span>
         @endunless
     </label>
     <input id="{{ $id }}" name="{{ $name }}" type="file" accept="{{ $accept }}"

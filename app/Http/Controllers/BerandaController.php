@@ -15,6 +15,7 @@ use App\Models\KitabSchedule;
 use App\Models\RoutineActivity;
 use App\Models\TpqPage;
 use App\Models\TpqPillar;
+use App\Models\TpqSchedule;
 use App\Models\ZiswafContact;
 use App\Models\ZiswafFund;
 use App\Models\ZiswafPage;
@@ -56,6 +57,7 @@ class BerandaController extends Controller
             ->get();
 
         $tpq = TpqPage::current();
+        $tpqSchedules = TpqSchedule::query()->ordered()->get();
         $tpqPillars = TpqPillar::query()->ordered()->get();
 
         $ziswaf = ZiswafPage::query()->with('qrisImage')->first();
@@ -81,6 +83,7 @@ class BerandaController extends Controller
             'kitabGroups',
             'upcomingAgendas',
             'tpq',
+            'tpqSchedules',
             'tpqPillars',
             'ziswaf',
             'ziswafFunds',

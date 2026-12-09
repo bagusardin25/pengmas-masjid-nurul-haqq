@@ -4,6 +4,7 @@ use App\Enums\ProfileIcon;
 use App\Models\TpqFaq;
 use App\Models\TpqPage;
 use App\Models\TpqPillar;
+use App\Models\TpqSchedule;
 use Illuminate\Support\Facades\Http;
 
 beforeEach(function () {
@@ -17,10 +18,21 @@ test('tpq page shows content from the database', function () {
         'hero_description' => 'Deskripsi TPQ dari database',
         'summary' => 'Ringkasan metode Tartil',
         'info_description' => '115 santri aktif bersama 11 pengajar',
-        'info_schedule' => 'Senin–Jumat · 15.30–17.00 WIB',
         'registration_title' => 'Daftarkan anak Anda',
         'registration_description' => 'Lampirkan fotokopi KK dan akta kelahiran',
         'registration_phone' => '0812-3956-7390',
+    ]);
+    TpqSchedule::factory()->create([
+        'name' => 'Kelas Sore',
+        'days' => 'Senin–Jumat',
+        'time' => '15.30–17.00 WIB',
+        'sort_order' => 1,
+    ]);
+    TpqSchedule::factory()->create([
+        'name' => 'Kelas Malam',
+        'days' => 'Senin–Jumat',
+        'time' => '18.00–19.00 WIB',
+        'sort_order' => 2,
     ]);
     TpqPillar::factory()->create(['title' => 'Munaqosah setiap enam bulan', 'icon' => ProfileIcon::Check]);
     TpqFaq::factory()->create(['question' => 'Apa syarat pendaftaran?', 'answer' => 'Formulir, KK, dan akta kelahiran.']);
@@ -31,7 +43,8 @@ test('tpq page shows content from the database', function () {
         ->assertSee('Deskripsi TPQ dari database')
         ->assertDontSee('Ringkasan metode Tartil')
         ->assertSee('115 santri aktif bersama 11 pengajar')
-        ->assertSee('<dt>Jadwal</dt><dd>Senin–Jumat · 15.30–17.00 WIB</dd>', false)
+        ->assertSee('<dt>Jadwal</dt>', false)
+        ->assertSeeInOrder(['Kelas Sore', 'Senin–Jumat · 15.30–17.00 WIB', 'Kelas Malam', 'Senin–Jumat · 18.00–19.00 WIB'])
         ->assertSee('Daftarkan anak Anda')
         ->assertSee('Lampirkan fotokopi KK dan akta kelahiran')
         ->assertSee('Munaqosah setiap enam bulan')
@@ -43,12 +56,17 @@ test('tpq page shows content from the database', function () {
 test('tpq page hides details that have not been filled in', function () {
     TpqPage::factory()->create([
         'info_age_range' => null,
-        'info_schedule' => 'Senin–Jumat · 15.30–17.00 WIB',
         'info_fee' => null,
+    ]);
+    TpqSchedule::factory()->create([
+        'name' => 'Kelas Sore',
+        'days' => 'Senin–Jumat',
+        'time' => '15.30–17.00 WIB',
     ]);
 
     $this->get(route('tpq'))
         ->assertOk()
+        ->assertSee('<dt>Jadwal</dt>', false)
         ->assertDontSee('<dt>Usia</dt>', false)
         ->assertDontSee('<dt>Biaya</dt>', false)
         ->assertDontSee('6–15 tahun')
@@ -78,9 +96,20 @@ test('beranda tpq section uses database content and never shows placeholders', f
     TpqPage::factory()->create([
         'summary' => 'Ringkasan TPQ untuk Beranda',
         'info_age_range' => null,
-        'info_schedule' => 'Senin–Jumat · 15.30–17.00 WIB',
         'info_fee' => null,
         'registration_phone' => '0812-3956-7390',
+    ]);
+    TpqSchedule::factory()->create([
+        'name' => 'Kelas Sore',
+        'days' => 'Senin–Jumat',
+        'time' => '15.30–17.00 WIB',
+        'sort_order' => 1,
+    ]);
+    TpqSchedule::factory()->create([
+        'name' => 'Kelas Malam',
+        'days' => 'Senin–Jumat',
+        'time' => '18.00–19.00 WIB',
+        'sort_order' => 2,
     ]);
     TpqPillar::factory()->create(['title' => 'Ekstrakurikuler & tadarus']);
 
@@ -88,7 +117,10 @@ test('beranda tpq section uses database content and never shows placeholders', f
         ->assertOk()
         ->assertSee('Ringkasan TPQ untuk Beranda')
         ->assertSee('Ekstrakurikuler &amp; tadarus', false)
+        ->assertSee('JADWAL · KELAS SORE')
         ->assertSee('Senin–Jumat · 15.30–17.00 WIB')
+        ->assertSee('JADWAL · KELAS MALAM')
+        ->assertSee('Senin–Jumat · 18.00–19.00 WIB')
         ->assertDontSee('[rentang usia]')
         ->assertDontSee('[biaya per bulan]')
         ->assertDontSee('>USIA<', false)

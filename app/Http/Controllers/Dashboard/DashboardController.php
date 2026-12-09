@@ -18,6 +18,7 @@ use App\Models\OrganizationMember;
 use App\Models\RoutineActivity;
 use App\Models\TpqDocumentation;
 use App\Models\TpqPage;
+use App\Models\TpqSchedule;
 use App\Models\ZiswafPage;
 use App\Models\ZiswafReport;
 use Carbon\CarbonImmutable;
@@ -182,7 +183,7 @@ class DashboardController extends Controller
                 'label' => 'Program TPQ',
                 'description' => 'Informasi, pendaftaran, dan dokumentasi.',
                 'url' => route('dashboard.tpq'),
-                'updated' => $this->lastUpdated([TpqPage::class, TpqDocumentation::class]),
+                'updated' => $this->lastUpdated([TpqPage::class, TpqSchedule::class, TpqDocumentation::class]),
             ],
             [
                 'label' => 'ZISWAF',

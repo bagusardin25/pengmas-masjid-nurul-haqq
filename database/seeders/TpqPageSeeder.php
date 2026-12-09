@@ -7,6 +7,7 @@ use App\Models\TpqDocumentation;
 use App\Models\TpqFaq;
 use App\Models\TpqPage;
 use App\Models\TpqPillar;
+use App\Models\TpqSchedule;
 use App\Services\MediaUploader;
 use Illuminate\Database\Seeder;
 
@@ -23,17 +24,43 @@ class TpqPageSeeder extends Seeder
     {
         (TpqPage::current() ?? new TpqPage)->fill([
             'hero_title' => "Tumbuh bersama Al-Qur'an sejak dini",
-            'hero_description' => "TPQ Nurul Haqq hadir untuk membentuk generasi berkarakter Qur'ani: santri belajar membaca Al-Qur'an dengan tartil, menulis Al-Qur'an dengan benar, serta menanamkan dasar keimanan dan ketakwaan kepada Allah dan Rasul-Nya.",
+            'hero_description' => "TPQ Nurul Haqq hadir untuk membentuk generasi berkarakter Qur'ani: santri belajar membaca Al-Qur'an dengan tartil, belajar mengaji dan kitab, serta menanamkan dasar keimanan dan ketakwaan kepada Allah dan Rasul-Nya.",
             'summary' => "TPQ Nurul Haqq membentuk generasi berkarakter Qur'ani melalui pembelajaran Al-Qur'an metode Tartil, dari jenjang Tartil 1–6 hingga Marhalah Ula, Wustha, Akhir, dan Diniyah.",
             'info_description' => 'Mengaji rutin berlangsung setiap Senin–Jumat sesuai kelas dan jenjang masing-masing santri. Saat ini 115 santri aktif belajar bersama 11 ustadz dan ustadzah, dengan satu pengajar mendampingi sekitar 10–15 santri.',
             'info_age_range' => null,
-            'info_schedule' => 'Senin–Jumat · 15.30–17.00 WIB',
             'info_fee' => null,
             'registration_title' => 'Mari mulai perjalanan belajar anak',
-            'registration_description' => 'Pendaftaran santri baru dilakukan dengan mengisi formulir dari TPQ dan melampirkan fotokopi Kartu Keluarga serta akta kelahiran, masing-masing 2 lembar. Hubungi pengurus untuk mendapatkan formulir.',
-            'registration_phone' => '0812-3956-7390',
-            'registration_form_url' => null,
+            'registration_description' => 'Pendaftaran santri baru dilakukan dengan mengisi formulir pendaftaran TPQ dan melampirkan fotokopi Kartu Keluarga serta akta kelahiran, masing-masing 2 lembar. Hubungi Bu Ani untuk mendapatkan formulir atau informasi lebih lanjut.',
+            'registration_phone' => '+62 813-3146-5596',
+            'registration_form_url' => 'https://docs.google.com/forms/d/e/1FAIpQLScR7FkUvq1UFmh1mwV0v26QxmHrsylhL83hPaggDhlOuI0hzA/viewform',
         ])->save();
+
+        $schedules = [
+            [
+                'name' => 'Kelas Sore',
+                'days' => 'Senin–Jumat',
+                'time' => '15.30–17.00 WIB',
+            ],
+            [
+                'name' => 'Kelas Malam',
+                'days' => 'Senin–Jumat',
+                'time' => '18.00–19.00 WIB',
+            ],
+        ];
+
+        $sortOrder = 1;
+
+        foreach ($schedules as $schedule) {
+            TpqSchedule::query()->updateOrCreate(
+                ['name' => $schedule['name']],
+                ['days' => $schedule['days'], 'time' => $schedule['time'], 'sort_order' => $sortOrder++],
+            );
+        }
+
+        // Hapus judul program lama yang sudah diganti agar tidak menumpuk saat seeder dijalankan ulang.
+        TpqPillar::query()
+            ->whereIn('title', ["Menulis Al-Qur'an dengan benar", 'Munaqosah setiap enam bulan'])
+            ->delete();
 
         $pillars = [
             [
@@ -42,14 +69,14 @@ class TpqPageSeeder extends Seeder
                 'icon' => ProfileIcon::Quran,
             ],
             [
-                'title' => "Menulis Al-Qur'an dengan benar",
-                'description' => "Santri dibimbing menulis Al-Qur'an dengan baik dan benar sebagai bagian dari misi TPQ.",
-                'icon' => ProfileIcon::Book,
+                'title' => 'Kelas sore dan kelas malam',
+                'description' => 'Tersedia pilihan Kelas Sore (15.30–17.00 WIB) dan Kelas Malam (18.00–19.00 WIB) setiap Senin–Jumat, menyesuaikan jadwal sekolah santri.',
+                'icon' => ProfileIcon::Check,
             ],
             [
-                'title' => 'Munaqosah setiap enam bulan',
-                'description' => 'Kenaikan jenjang dan kelulusan ditentukan melalui ujian munaqosah internal TPQ dan munaqosah tingkat kecamatan.',
-                'icon' => ProfileIcon::Check,
+                'title' => 'Belajar mengaji dan kitab',
+                'description' => "Santri dibimbing mengaji Al-Qur'an sekaligus mempelajari dasar-dasar kitab diniyah, fiqih ibadah, dan akhlak mulia.",
+                'icon' => ProfileIcon::Book,
             ],
             [
                 'title' => 'Ekstrakurikuler & tadarus',
@@ -70,7 +97,7 @@ class TpqPageSeeder extends Seeder
         $faqs = [
             [
                 'question' => 'Kapan jadwal mengaji?',
-                'answer' => 'Setiap Senin–Jumat pukul 15.30–17.00 WIB, sesuai kelas dan jenjang santri. Ekstrakurikuler diadakan setiap hari Sabtu.',
+                'answer' => 'Setiap Senin–Jumat untuk Kelas Sore (15.30–17.00 WIB) dan Kelas Malam (18.00–19.00 WIB), sesuai kelas dan jenjang santri. Ekstrakurikuler diadakan setiap hari Sabtu.',
             ],
             [
                 'question' => 'Apa syarat pendaftaran?',

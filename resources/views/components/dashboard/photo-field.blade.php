@@ -8,7 +8,7 @@
     'name' => 'image',
     'label' => 'Foto',
     'required' => false,
-    'hint' => 'JPG, PNG, atau WebP. Foto besar otomatis diperkecil sebelum diunggah.',
+    'hint' => 'Pilih foto dari HP atau komputer (JPG/PNG). Foto besar otomatis diperkecil.',
 ])
 
 @php
@@ -21,7 +21,7 @@
     <label for="{{ $id }}">
         {{ $label }}
         @unless ($required)
-            <span class="dash-optional">opsional</span>
+            <span class="dash-optional">boleh kosong</span>
         @endunless
     </label>
     <div class="dash-photo-picker">

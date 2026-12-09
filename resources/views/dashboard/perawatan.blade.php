@@ -68,7 +68,7 @@
                 @endif
                 <form method="POST" action="{{ route('dashboard.maintenance.link', $token) }}">
                     @csrf
-                    <button type="submit" class="dash-button dash-button-primary" @disabled($allOk || ! $symlinkAvailable)>
+                    <button type="submit" class="dash-button dash-button-primary dash-button-lg" @disabled($allOk || ! $symlinkAvailable)>
                         {{ collect($links)->contains('state', 'broken') ? 'Perbaiki storage link' : 'Buat storage link' }}
                     </button>
                 </form>
@@ -82,7 +82,7 @@
             </header>
             <form method="POST" action="{{ route('dashboard.maintenance.cache', $token) }}" class="dash-form-actions dash-maintenance-actions">
                 @csrf
-                <button type="submit" class="dash-button dash-button-secondary">Bersihkan cache</button>
+                <button type="submit" class="dash-button dash-button-primary dash-button-lg">Bersihkan Cache</button>
             </form>
         </section>
 

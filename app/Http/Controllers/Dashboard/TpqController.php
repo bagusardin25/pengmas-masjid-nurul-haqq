@@ -9,6 +9,7 @@ use App\Models\TpqDocumentation;
 use App\Models\TpqFaq;
 use App\Models\TpqPage;
 use App\Models\TpqPillar;
+use App\Models\TpqSchedule;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -21,6 +22,7 @@ class TpqController extends Controller
     {
         return view('dashboard.tpq', [
             'tpq' => TpqPage::current(),
+            'schedules' => TpqSchedule::query()->ordered()->get(),
             'pillars' => TpqPillar::query()->ordered()->get(),
             'faqs' => TpqFaq::query()->ordered()->get(),
             'documentations' => TpqDocumentation::query()->with('image')->ordered()->get(),
@@ -36,7 +38,6 @@ class TpqController extends Controller
             'summary' => ['nullable', 'string', 'max:1000'],
             'info_description' => ['nullable', 'string', 'max:2000'],
             'info_age_range' => ['nullable', 'string', 'max:255'],
-            'info_schedule' => ['nullable', 'string', 'max:255'],
             'info_fee' => ['nullable', 'string', 'max:255'],
             'registration_title' => ['nullable', 'string', 'max:255'],
             'registration_description' => ['nullable', 'string', 'max:2000'],
@@ -51,7 +52,6 @@ class TpqController extends Controller
             'summary' => 'ringkasan di Beranda',
             'info_description' => 'penjelasan program',
             'info_age_range' => 'usia',
-            'info_schedule' => 'jadwal',
             'info_fee' => 'biaya',
             'registration_title' => 'judul pendaftaran',
             'registration_description' => 'keterangan pendaftaran',
