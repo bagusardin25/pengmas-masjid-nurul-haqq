@@ -27,7 +27,13 @@
             @if ($stats->isNotEmpty())
                 <div class="stat-grid" data-reveal-group>
                     @foreach ($stats as $stat)
-                        <article data-reveal class="stat-card"><span class="card-icon" aria-hidden="true">{{ $stat->icon?->glyph() ?? '✓' }}</span><strong>{{ $stat->value }}</strong><span>{{ $stat->label }}</span></article>
+                        <article data-reveal class="stat-card">
+                            <span class="card-icon" aria-hidden="true">
+                                <i class="fa-solid {{ $stat->icon?->fontAwesomeClass() ?? 'fa-circle-check' }}" aria-hidden="true"></i>
+                            </span>
+                            <strong>{{ $stat->value }}</strong>
+                            <span>{{ $stat->label }}</span>
+                        </article>
                     @endforeach
                 </div>
             @endif
@@ -40,7 +46,15 @@
                 <div data-reveal><x-section-heading eyebrow="Bersama jamaah" title="Lebih dari tempat sholat" /></div>
                 <div class="card-grid card-grid-three" data-reveal-group>
                     @foreach ($roles as $role)
-                        <article data-reveal class="info-card"><span class="card-icon" aria-hidden="true">{{ $role->icon?->glyph() ?? '✓' }}</span><h3>{{ $role->title }}</h3>@if ($role->description)<p>{{ $role->description }}</p>@endif</article>
+                        <article data-reveal class="info-card">
+                            <span class="card-icon" aria-hidden="true">
+                                <i class="fa-solid {{ $role->icon?->fontAwesomeClass() ?? 'fa-circle-check' }}" aria-hidden="true"></i>
+                            </span>
+                            <h3>{{ $role->title }}</h3>
+                            @if ($role->description)
+                                <p>{{ $role->description }}</p>
+                            @endif
+                        </article>
                     @endforeach
                 </div>
             </div>

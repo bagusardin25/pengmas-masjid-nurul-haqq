@@ -28,6 +28,19 @@ enum ProfileIcon: string
         };
     }
 
+    public function fontAwesomeClass(): string
+    {
+        return match ($this) {
+            self::Area => 'fa-ruler-combined',
+            self::Building => 'fa-building',
+            self::People => 'fa-people-group',
+            self::Check => 'fa-circle-check',
+            self::Book => 'fa-book-open',
+            self::Quran => 'fa-book-quran',
+            self::Heart => 'fa-hand-holding-heart',
+        };
+    }
+
     public function label(): string
     {
         return match ($this) {
