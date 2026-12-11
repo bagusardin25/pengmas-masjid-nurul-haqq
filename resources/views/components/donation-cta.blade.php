@@ -1,12 +1,19 @@
 <section class="site-container donation-cta" aria-label="Dukung kegiatan masjid">
     <div
-        class="relative overflow-hidden flex flex-wrap items-center justify-between [gap:24px_40px] [padding:clamp(28px,4vw,48px)] rounded-[28px] bg-[#0B3B2C] text-[#FFFFFF]">
-        <svg aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke="#E2B84B" stroke-width="1.4"
-            class="absolute left-[-90px] bottom-[-110px] w-[300px] h-[300px] opacity-[0.14]">
-            <rect x="45" y="45" width="110" height="110"></rect>
-            <rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)"></rect>
-            <circle cx="100" cy="100" r="16"></circle>
+        class="relative isolate overflow-hidden flex flex-wrap items-center justify-between [gap:24px_40px] [padding:clamp(28px,4vw,48px)] rounded-[28px] bg-[linear-gradient(110deg,_#0B3B2C_0%,_#07543D_52%,_#0B3B2C_100%)] text-[#FFFFFF]">
+        <svg aria-hidden="true" fill="none" stroke="#1C604A" stroke-width="1"
+            class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.7]">
+            <defs>
+                <pattern id="donation-cta-islamic-pattern" width="96" height="96" patternUnits="userSpaceOnUse">
+                    <path d="M48 2 60 14H78V32L94 48 78 64V82H60L48 94 36 82H18V64L2 48 18 32V14H36Z" />
+                    <path d="M48 22 56 40 74 48 56 56 48 74 40 56 22 48 40 40Z" />
+                    <path d="M0 0 18 14 M96 0 78 14 M0 96 18 82 M96 96 78 82" />
+                </pattern>
+            </defs>
+            <rect x="58%" width="42%" height="100%" fill="url(#donation-cta-islamic-pattern)" />
         </svg>
+        <span aria-hidden="true" class="pointer-events-none absolute left-[-14px] top-[8px] h-[8px] w-[52px] rotate-[-28deg] bg-[#E2B84B]"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-[8px] right-[-14px] h-[8px] w-[52px] rotate-[-28deg] bg-[#E2B84B]"></span>
         <div class="relative [flex:1_1_420px] min-w-0">
             <h2 class="[margin:0] text-[clamp(26px,2.6vw,34px)] leading-[1.2] font-extrabold tracking-[-0.01em]">
                 Mari bersama memakmurkan masjid</h2>
