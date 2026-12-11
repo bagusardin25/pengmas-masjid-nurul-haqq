@@ -373,13 +373,16 @@
         @apply [display:grid] [grid-template-columns:1fr_auto] [gap:36px_60px] [padding-top:52px] [padding-bottom:22px];
     }
     .brand-inverted .brand-mark {
-        @apply [background:var(--gold)] [color:var(--green-deep)];
+        @apply [background:transparent] [color:var(--green-deep)];
     }
     .footer-brand-logos {
         @apply [display:flex] [flex-shrink:0] [align-items:center] [gap:10px];
     }
+    .brand-inverted .footer-partner-mark {
+        @apply [width:140px];
+    }
     .footer-partner-logo {
-        @apply [width:100px] [height:100px] [border:1px_solid_#fff] [border-radius:8px] [background:#fff] [object-fit:contain];
+        @apply [width:100%] [height:100%] [object-fit:contain];
     }
     .brand-inverted .brand-copy span {
         @apply [color:var(--gold)];
@@ -1024,8 +1027,8 @@
         .site-footer .brand-mark {
             @apply [width:80px] [height:80px];
         }
-        .site-footer .footer-partner-logo {
-            @apply [width:80px] [height:80px];
+        .site-footer .footer-partner-mark {
+            @apply [width:120px];
         }
         .footer-about {
             @apply [max-width:300px];

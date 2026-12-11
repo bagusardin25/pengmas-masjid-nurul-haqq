@@ -39,10 +39,10 @@
                     </span>
                 </span>
             </a>
-            <a class="brand brand-inverted ms-3" href="https://surabaya.telkomuniversity.ac.id/">
+            <a class="brand brand-inverted ms-3" href="https://surabaya.telkomuniversity.ac.id/" aria-label="Telkom University Surabaya">
                 <span class="footer-brand-logos" aria-hidden="true">
-                    <span class="brand-mark">
-                        <img class="footer-partner-logo" src="{{ asset('images/logo tus.png') }}" alt="logo tus">
+                    <span class="brand-mark footer-partner-mark">
+                        <img class="footer-partner-logo" src="{{ asset('images/logo-telkom-footer.png') }}" alt="logo tus">
                     </span>
                 </span>
             </a>

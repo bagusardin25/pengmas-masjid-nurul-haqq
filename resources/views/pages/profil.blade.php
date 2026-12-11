@@ -83,7 +83,7 @@
                     <div>
                         <h3>{{ $about?->history_title ?: 'Sejarah' }}</h3>
                         @forelse ($historyParagraphs as $paragraph)
-                            <p>{!! nl2br(e($paragraph)) !!}</p>
+                            <p class="text-justify">{!! nl2br(e($paragraph)) !!}</p>
                         @empty
                             <p>Sejarah masjid belum ditambahkan.</p>
                         @endforelse
