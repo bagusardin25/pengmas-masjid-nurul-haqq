@@ -17,17 +17,15 @@
                 </div>
                 <div class="footer-traffic-metrics tabular-nums">
                     <span>Online: <strong>{{ number_format($traffic['online'], 0, ',', '.') }}</strong></span>
-                    <span>Hari ini: <strong>{{ number_format($traffic['today_hits'], 0, ',', '.') }}</strong> <small>({{ number_format($traffic['today_visitors'], 0, ',', '.') }} unik)</small></span>
+                    <span>Hari ini: <strong>{{ number_format($traffic['today_hits'], 0, ',', '.') }}</strong>
+                        <small>({{ number_format($traffic['today_visitors'], 0, ',', '.') }} unik)</small></span>
                     <span>Bulan ini: <strong>{{ number_format($traffic['month_hits'], 0, ',', '.') }}</strong></span>
                     <span>Total: <strong>{{ number_format($traffic['total_hits'], 0, ',', '.') }}</strong></span>
                 </div>
             </div>
             <div class="footer-chart-box">
-                <canvas
-                    class="footer-line-chart"
-                    data-traffic-chart='@json($traffic["series"])'
-                    aria-label="Grafik kunjungan harian 7 hari terakhir"
-                    role="img"></canvas>
+                <canvas class="footer-line-chart" data-traffic-chart='@json($traffic['series'])'
+                    aria-label="Grafik kunjungan harian 7 hari terakhir" role="img"></canvas>
             </div>
         </div>
     </div>
@@ -41,10 +39,10 @@
                     </span>
                 </span>
             </a>
-            <a class="brand brand-inverted" href="https://sby.telkomuniversity.ac.id/">
+            <a class="brand brand-inverted ms-3" href="https://surabaya.telkomuniversity.ac.id/">
                 <span class="footer-brand-logos" aria-hidden="true">
                     <span class="brand-mark">
-                        <img class="footer-partner-logo" src="{{ asset('images/logo tus.jpeg') }}" alt="logo tus">
+                        <img class="footer-partner-logo" src="{{ asset('images/logo tus.png') }}" alt="logo tus">
                     </span>
                 </span>
             </a>

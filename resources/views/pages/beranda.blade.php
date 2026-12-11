@@ -171,14 +171,15 @@
                                 </svg></a>
                         </div>
                         @if ($aboutStats->isNotEmpty())
-                            <div data-reveal-group class="grid [grid-template-columns:repeat(2,minmax(0,1fr))] [gap:16px]">
+                            <div data-reveal-group class="stat-grid">
                                 @foreach ($aboutStats as $stat)
-                                    <div data-reveal class="surface-card flex flex-col items-center justify-center text-center min-h-[126px] [padding:24px] rounded-[20px] bg-[#FFFFFF]">
-                                        <p
-                                            class="tabular-nums [margin:0] text-[32px] font-extrabold leading-[1.1] tracking-[-0.01em] text-[#0B3B2C]">
-                                            {{ $stat->value }}</p>
-                                        <p class="[margin:6px_0_0] text-[15px] text-[#4A5A53]">{{ $stat->label }}</p>
-                                    </div>
+                                    <article data-reveal class="stat-card">
+                                        <span class="card-icon" aria-hidden="true">
+                                            <i class="fa-solid {{ $stat->icon?->fontAwesomeClass() ?? 'fa-circle-check' }}" aria-hidden="true"></i>
+                                        </span>
+                                        <strong>{{ $stat->value }}</strong>
+                                        <span>{{ $stat->label }}</span>
+                                    </article>
                                 @endforeach
                             </div>
                         @endif
@@ -291,12 +292,6 @@
                         <article
                             data-reveal
                             class="relative overflow-hidden [flex:1_1_360px] min-w-0 flex flex-col justify-between [padding:28px] rounded-[24px] bg-[#0B3B2C] text-[#FFFFFF]">
-                            <svg aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke="#E2B84B" stroke-width="1.2"
-                                class="pointer-events-none absolute top-[-90px] right-[-90px] w-[240px] h-[240px] opacity-[0.07]">
-                                <rect x="45" y="45" width="110" height="110"></rect>
-                                <rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)"></rect>
-                                <circle cx="100" cy="100" r="88"></circle>
-                            </svg>
                             <div class="relative">
                                 <h3 class="[margin:0] text-[13px] font-bold tracking-[0.12em] text-[#E2B84B]">
                                     AGENDA TERDEKAT</h3>
@@ -486,15 +481,6 @@
             </section>
 
             <section id="ziswaf" class="relative overflow-hidden [padding:96px_0] bg-[#0B3B2C] text-[#FFFFFF]">
-                <svg aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke="#E2B84B" stroke-width="1.2"
-                    class="islamic-ornament absolute top-[-140px] right-[-140px] w-[540px] h-[540px] opacity-[0.12]">
-                    <rect x="45" y="45" width="110" height="110"></rect>
-                    <rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)"></rect>
-                    <rect x="70" y="70" width="60" height="60"></rect>
-                    <rect x="70" y="70" width="60" height="60" transform="rotate(45 100 100)"></rect>
-                    <circle cx="100" cy="100" r="16"></circle>
-                    <circle cx="100" cy="100" r="92"></circle>
-                </svg>
                 @php
                     $ziswafStep = 0;
                     $hasBankAccount = (bool) $ziswaf?->hasBankAccount();

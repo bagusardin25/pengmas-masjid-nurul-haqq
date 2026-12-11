@@ -51,7 +51,6 @@
                     @else
                         Jadwal salat hari ini
                     @endif
-                    <span>Sumber: myQuran &middot; Sidoarjo</span>
                 </p>
             @else
                 <p class="tv-empty tv-prayer-unavailable">Jadwal salat belum tersedia. Silakan coba beberapa saat lagi.</p>
