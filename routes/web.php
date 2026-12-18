@@ -29,6 +29,7 @@ use App\Http\Controllers\Dashboard\Tpq\TpqFaqController;
 use App\Http\Controllers\Dashboard\Tpq\TpqPillarController;
 use App\Http\Controllers\Dashboard\Tpq\TpqScheduleController;
 use App\Http\Controllers\Dashboard\TpqController as DashboardTpqController;
+use App\Http\Controllers\Dashboard\TvDisplayController as DashboardTvDisplayController;
 use App\Http\Controllers\Dashboard\Ziswaf\ZiswafContactController;
 use App\Http\Controllers\Dashboard\Ziswaf\ZiswafFundController;
 use App\Http\Controllers\Dashboard\Ziswaf\ZiswafProgramController;
@@ -203,6 +204,9 @@ Route::middleware(['auth'])->prefix('dashboard')->group(function () {
 
         Route::get('/kontak', [DashboardKontakController::class, 'edit'])->name('kontak');
         Route::put('/kontak', [DashboardKontakController::class, 'update'])->name('kontak.update');
+
+        Route::get('/layar-tv', [DashboardTvDisplayController::class, 'edit'])->name('tv');
+        Route::put('/layar-tv', [DashboardTvDisplayController::class, 'update'])->name('tv.update');
 
         Route::prefix('kontak')->name('kontak.')->group(function () {
             Route::resource('telepon', ContactPhoneController::class)

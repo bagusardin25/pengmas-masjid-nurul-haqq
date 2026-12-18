@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             GalleryPageSeeder::class,
             YoutubeChannelSeeder::class,
             ContactSettingSeeder::class,
+            TvDisplaySettingSeeder::class,
         ]);
     }
 }
