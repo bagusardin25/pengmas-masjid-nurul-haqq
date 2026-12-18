@@ -10,7 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/tv.css') }}">
+    @php($tvCssPath = public_path('css/tv.css'))
+    <link rel="stylesheet" href="{{ asset('css/tv.css') }}?v={{ is_file($tvCssPath) ? filemtime($tvCssPath) : '1' }}">
 </head>
 <body class="tv-body">
     @yield('content')
