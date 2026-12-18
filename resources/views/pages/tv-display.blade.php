@@ -296,24 +296,15 @@
             const doaMeaningEl = document.querySelector('[data-tv-doa-meaning]');
 
             const jakartaParts = (date) => {
-                const fmt = new Intl.DateTimeFormat('en-GB', {
-                    timeZone: 'Asia/Jakarta',
-                    weekday: 'short',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: false,
-                });
-                const map = {};
-                for (const part of fmt.formatToParts(date)) {
-                    map[part.type] = part.value;
-                }
-                const dayMap = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
-                const hour = parseInt(map.hour, 10) % 24;
-                const minute = parseInt(map.minute, 10);
-                const second = parseInt(map.second, 10);
+                // WIB (Asia/Jakarta) selalu UTC+7 sepanjang tahun; aman meski WebView TV tanpa ICU lengkap.
+                const wib = new Date(date.getTime() + (7 * 3600000));
+                const utcDay = wib.getUTCDay(); // 0=Ahad .. 6=Sabtu
+                const dayIso = utcDay === 0 ? 7 : utcDay;
+                const hour = wib.getUTCHours();
+                const minute = wib.getUTCMinutes();
+                const second = wib.getUTCSeconds();
                 return {
-                    dayIso: dayMap[map.weekday] || 1,
+                    dayIso,
                     hour,
                     minute,
                     second,
@@ -324,11 +315,11 @@
 
             const toMinutes = (hhmm) => {
                 if (!hhmm || !/^\d{2}:\d{2}$/.test(hhmm)) return null;
-                const [h, m] = hhmm.split(':').map((v) => parseInt(v, 10));
-                return h * 60 + m;
+                const parts = hhmm.split(':');
+                return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
             };
 
-            const pad2 = (n) => String(n).padStart(2, '0');
+            const pad2 = (n) => (n < 10 ? '0' + n : String(n));
 
             // 1. Live Clock + Countdown + Highlight Waktu Sholat
             const updateClockAndPrayers = () => {
