@@ -25,8 +25,12 @@ img { display: block; max-width: 100%; }
     height: 100vh;
     min-height: 100vh;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-gap: 14px;
+    gap: 14px;
+    grid-gap: clamp(12px, 1.5vh, 22px);
     gap: clamp(12px, 1.5vh, 22px);
     overflow: hidden;
+    padding: 18px;
     padding: clamp(14px, 2vw, 34px);
     background:
         radial-gradient(ellipse at 86% 0%, rgba(226, 184, 75, 0.14), transparent 38%),
@@ -39,19 +43,20 @@ img { display: block; max-width: 100%; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
     color: #fff;
 }
 
 .tv-brand {
     display: flex;
     align-items: center;
-    gap: clamp(12px, 1.3vw, 20px);
 }
 
 .tv-brand img {
+    width: 64px;
     width: clamp(54px, 5.4vw, 84px);
+    height: 64px;
     height: clamp(54px, 5.4vw, 84px);
+    margin-right: 14px;
     flex: 0 0 auto;
     object-fit: contain;
     padding: 4px;
@@ -69,6 +74,7 @@ img { display: block; max-width: 100%; }
 
 .tv-brand p {
     color: var(--gold);
+    font-size: 12px;
     font-size: clamp(11px, 0.95vw, 15px);
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -76,6 +82,7 @@ img { display: block; max-width: 100%; }
 
 .tv-brand h1 {
     color: #fff;
+    font-size: 32px;
     font-size: clamp(26px, 2.9vw, 44px);
     font-weight: 800;
     letter-spacing: -0.04em;
@@ -86,16 +93,19 @@ img { display: block; max-width: 100%; }
     display: block;
     margin-top: 2px;
     color: #c4d4cc;
+    font-size: 13px;
     font-size: clamp(11px, 1vw, 16px);
 }
 
 .tv-clock-wrap {
     text-align: right;
+    margin-left: 18px;
 }
 
 .tv-clock {
     display: block;
     color: var(--gold);
+    font-size: 36px;
     font-size: clamp(30px, 3.4vw, 54px);
     font-variant-numeric: tabular-nums;
     font-weight: 800;
@@ -106,6 +116,7 @@ img { display: block; max-width: 100%; }
 .tv-clock-wrap p {
     margin-top: 4px;
     color: #fff;
+    font-size: 15px;
     font-size: clamp(13px, 1.25vw, 19px);
     font-weight: 600;
 }
@@ -118,6 +129,7 @@ img { display: block; max-width: 100%; }
     max-width: 52vw;
     margin-top: 2px;
     color: #c7d7cf;
+    font-size: 11px;
     font-size: clamp(10px, 0.9vw, 14px);
     font-weight: 400;
 }
@@ -126,10 +138,12 @@ img { display: block; max-width: 100%; }
 .tv-prayer-panel,
 .tv-panel {
     min-width: 0;
+    border-radius: 18px;
     border-radius: clamp(16px, 1.6vw, 24px);
 }
 
 .tv-prayer-panel {
+    padding: 16px 20px;
     padding: clamp(14px, 1.6vw, 24px) clamp(16px, 1.9vw, 28px);
     background: var(--cream);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
@@ -140,12 +154,12 @@ img { display: block; max-width: 100%; }
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 16px;
 }
 
 .tv-section-heading h2 {
     margin: 0;
     color: var(--green);
+    font-size: 22px;
     font-size: clamp(18px, 1.85vw, 28px);
     font-weight: 800;
     line-height: 1.18;
@@ -154,6 +168,7 @@ img { display: block; max-width: 100%; }
 .tv-eyebrow {
     margin: 0 0 2px;
     color: #8a6a12;
+    font-size: 11px;
     font-size: clamp(10px, 0.85vw, 13px);
     font-weight: 800;
     letter-spacing: 0.1em;
@@ -163,11 +178,12 @@ img { display: block; max-width: 100%; }
 .tv-countdown-pill {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    padding: 7px 14px;
     padding: clamp(6px, 0.65vw, 10px) clamp(12px, 1.2vw, 18px);
     border-radius: 999px;
     background: var(--green);
     color: #f3f7f5;
+    font-size: 13px;
     font-size: clamp(11px, 1.05vw, 16px);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -181,6 +197,7 @@ img { display: block; max-width: 100%; }
 .tv-live-dot {
     width: 9px;
     height: 9px;
+    margin-right: 9px;
     border-radius: 50%;
     background: var(--gold);
     box-shadow: 0 0 0 0 rgba(226, 184, 75, 0.7);
@@ -197,7 +214,11 @@ img { display: block; max-width: 100%; }
 .tv-prayer-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-gap: 10px;
+    gap: 10px;
+    grid-gap: clamp(8px, 1vw, 16px);
     gap: clamp(8px, 1vw, 16px);
+    margin: 14px 0 0;
     margin: clamp(12px, 1.2vw, 18px) 0 0;
     padding: 0;
     list-style: none;
@@ -206,11 +227,11 @@ img { display: block; max-width: 100%; }
 .tv-prayer-time {
     position: relative;
     display: flex;
+    min-height: 92px;
     min-height: clamp(84px, 11vh, 128px);
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
     padding: 10px 8px;
     border: 2px solid transparent;
     border-radius: 16px;
@@ -222,10 +243,11 @@ img { display: block; max-width: 100%; }
 .tv-prayer-badge {
     display: none;
     padding: 2px 9px;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
     border-radius: 999px;
     background: var(--green);
     color: var(--gold);
+    font-size: 10px;
     font-size: clamp(9px, 0.75vw, 11px);
     font-style: normal;
     font-weight: 800;
@@ -235,11 +257,14 @@ img { display: block; max-width: 100%; }
 
 .tv-prayer-time span {
     color: #c8d9d1;
+    font-size: 15px;
     font-size: clamp(13px, 1.25vw, 19px);
     font-weight: 700;
 }
 
 .tv-prayer-time strong {
+    margin-top: 2px;
+    font-size: 36px;
     font-size: clamp(28px, 3.8vw, 56px);
     font-variant-numeric: tabular-nums;
     font-weight: 800;
@@ -254,6 +279,7 @@ img { display: block; max-width: 100%; }
 
 .tv-prayer-time.is-next {
     opacity: 1;
+    background: #e2b84b;
     background: linear-gradient(155deg, #f1ce6f 0%, #e2b84b 100%);
     color: var(--green);
     border-color: #c49727;
@@ -275,6 +301,7 @@ img { display: block; max-width: 100%; }
     position: relative;
     min-height: 0;
     overflow: hidden;
+    border-radius: 18px;
     border-radius: clamp(16px, 1.6vw, 24px);
 }
 
@@ -286,7 +313,10 @@ img { display: block; max-width: 100%; }
 
 .tv-slide {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     opacity: 0;
     transform: translateX(48px) scale(0.985);
     pointer-events: none;
@@ -313,6 +343,9 @@ img { display: block; max-width: 100%; }
     height: 100%;
     min-height: 0;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-gap: 14px;
+    gap: 14px;
+    grid-gap: clamp(12px, 1.3vw, 20px);
     gap: clamp(12px, 1.3vw, 20px);
     overflow: hidden;
 }
@@ -322,19 +355,23 @@ img { display: block; max-width: 100%; }
     flex-direction: column;
     min-height: 0;
     overflow: hidden;
+    padding: 18px;
     padding: clamp(16px, 1.7vw, 26px);
     background: #fff;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
 }
 
 .tv-panel-heading {
+    margin-bottom: 12px;
     margin-bottom: clamp(10px, 1.1vw, 16px);
+    padding-bottom: 10px;
     padding-bottom: clamp(8px, 0.9vw, 12px);
     border-bottom: 1.5px solid #eef0eb;
 }
 
 .tv-panel-heading > span {
     color: #8a6a12;
+    font-size: 11px;
     font-size: clamp(9px, 0.85vw, 13px);
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -344,6 +381,9 @@ img { display: block; max-width: 100%; }
 
 .tv-routine-list {
     display: grid;
+    grid-gap: 12px;
+    gap: 12px;
+    grid-gap: clamp(10px, 1.2vh, 16px);
     gap: clamp(10px, 1.2vh, 16px);
     align-content: start;
 }
@@ -351,7 +391,7 @@ img { display: block; max-width: 100%; }
 .tv-routine-card {
     display: flex;
     align-items: center;
-    gap: 14px;
+    padding: 14px 16px;
     padding: clamp(12px, 1.4vh, 18px) clamp(14px, 1.4vw, 20px);
     border: 1.5px solid #e6ece8;
     border-radius: 14px;
@@ -361,6 +401,7 @@ img { display: block; max-width: 100%; }
 .tv-routine-card strong {
     display: block;
     color: var(--green);
+    font-size: 16px;
     font-size: clamp(14px, 1.25vw, 19px);
     font-weight: 800;
 }
@@ -369,6 +410,7 @@ img { display: block; max-width: 100%; }
     display: block;
     margin-top: 3px;
     color: var(--muted);
+    font-size: 12px;
     font-size: clamp(11px, 0.95vw, 14px);
 }
 
@@ -383,6 +425,9 @@ img { display: block; max-width: 100%; }
     flex: 1 1 auto;
     min-height: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 10px;
+    gap: 10px;
+    grid-gap: calc(clamp(8px, 0.9vw, 13px) * var(--kitab-scale));
     gap: calc(clamp(8px, 0.9vw, 13px) * var(--kitab-scale));
     align-content: start;
 }
@@ -395,7 +440,7 @@ img { display: block; max-width: 100%; }
 .tv-kitab-item {
     display: flex;
     align-items: center;
-    gap: calc(clamp(10px, 0.95vw, 14px) * var(--kitab-scale));
+    padding: 10px 13px;
     padding: calc(clamp(8px, 1vh, 13px) * var(--kitab-scale)) calc(clamp(11px, 1.1vw, 16px) * var(--kitab-scale));
     border: 1.5px solid #e3eae5;
     border-radius: 13px;
@@ -405,11 +450,15 @@ img { display: block; max-width: 100%; }
 }
 
 .tv-kitab-day {
+    min-width: 64px;
     min-width: calc(clamp(58px, 4.8vw, 72px) * var(--kitab-scale));
+    margin-right: 11px;
+    padding: 6px 8px;
     padding: calc(6px * var(--kitab-scale)) calc(8px * var(--kitab-scale));
     border-radius: 10px;
     background: var(--green);
     color: var(--gold);
+    font-size: 12px;
     font-size: calc(clamp(11px, 0.9vw, 13.5px) * var(--kitab-scale));
     font-weight: 800;
 }
@@ -422,6 +471,7 @@ img { display: block; max-width: 100%; }
 .tv-kitab-info strong {
     display: block;
     color: var(--green);
+    font-size: 14px;
     font-size: calc(clamp(12.5px, 1.05vw, 16.5px) * var(--kitab-scale));
     font-weight: 800;
     line-height: 1.24;
@@ -430,6 +480,7 @@ img { display: block; max-width: 100%; }
 .tv-kitab-speaker {
     margin: 2px 0 0;
     color: #255645;
+    font-size: 12px;
     font-size: calc(clamp(11px, 0.9vw, 13.5px) * var(--kitab-scale));
     font-weight: 600;
 }
@@ -438,21 +489,25 @@ img { display: block; max-width: 100%; }
     display: block;
     margin-top: 1px;
     color: var(--muted);
+    font-size: 11px;
     font-size: calc(clamp(10px, 0.82vw, 12.5px) * var(--kitab-scale));
     font-weight: 500;
 }
 
 .tv-kitab-panel.is-dense .tv-kitab-info strong {
+    font-size: 13px;
     font-size: calc(clamp(12px, 1.05vw, 16px) * var(--kitab-scale));
 }
 
 .tv-kitab-panel.is-dense .tv-kitab-speaker {
+    font-size: 11px;
     font-size: calc(clamp(11px, 0.9vw, 13.5px) * var(--kitab-scale));
 }
 
 .tv-panel h3 {
     margin: 0 0 10px;
     color: var(--green);
+    font-size: 15px;
     font-size: clamp(13px, 1.15vw, 18px);
     font-weight: 800;
     letter-spacing: -0.01em;
@@ -462,7 +517,7 @@ img { display: block; max-width: 100%; }
 .tv-agenda-row {
     display: flex;
     align-items: center;
-    gap: 11px;
+    padding: 8px 0;
     padding: clamp(7px, 0.85vh, 11px) 0;
     border-bottom: 1px solid #eeece5;
 }
@@ -475,6 +530,7 @@ img { display: block; max-width: 100%; }
 .tv-list-mark {
     width: 10px;
     height: 10px;
+    margin-right: 12px;
     flex: 0 0 auto;
     border-radius: 50%;
     background: var(--gold);
@@ -492,6 +548,7 @@ img { display: block; max-width: 100%; }
     display: block;
     overflow: hidden;
     color: var(--green);
+    font-size: 14px;
     font-size: clamp(12px, 1.05vw, 16px);
     font-weight: 700;
     text-overflow: ellipsis;
@@ -504,6 +561,7 @@ img { display: block; max-width: 100%; }
     overflow: hidden;
     margin-top: 2px;
     color: var(--muted);
+    font-size: 11px;
     font-size: clamp(10px, 0.88vw, 13px);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -516,10 +574,12 @@ img { display: block; max-width: 100%; }
 
 .tv-row-pill {
     flex: 0 0 auto;
+    margin-left: 10px;
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--green-soft);
     color: var(--green);
+    font-size: 11px;
     font-size: clamp(9px, 0.78vw, 12px);
     font-weight: 700;
     white-space: nowrap;
@@ -529,12 +589,13 @@ img { display: block; max-width: 100%; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: clamp(54px, 5vw, 72px);
+    min-width: 60px;
     padding: 6px 8px;
     flex: 0 0 auto;
     border-radius: 10px;
     background: #f8efd4;
     color: #7c5c0c;
+    font-size: 11px;
     font-size: clamp(10px, 0.85vw, 13px);
     font-weight: 800;
     text-align: center;
@@ -542,8 +603,11 @@ img { display: block; max-width: 100%; }
 
 .tv-agenda-row time {
     display: flex;
+    width: 46px;
     width: clamp(44px, 3.6vw, 52px);
+    height: 46px;
     height: clamp(44px, 3.6vw, 52px);
+    margin-right: 11px;
     flex: 0 0 auto;
     flex-direction: column;
     align-items: center;
@@ -555,11 +619,13 @@ img { display: block; max-width: 100%; }
 }
 
 .tv-agenda-row time strong {
+    font-size: 17px;
     font-size: clamp(15px, 1.3vw, 20px);
     color: var(--gold);
 }
 
 .tv-agenda-row time span {
+    font-size: 10px;
     font-size: clamp(9px, 0.75vw, 11px);
     font-weight: 700;
     text-transform: uppercase;
@@ -571,12 +637,16 @@ img { display: block; max-width: 100%; }
     flex: 1 1 auto;
     min-height: 0;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-gap: 14px;
+    gap: 14px;
+    grid-gap: clamp(12px, 1.3vw, 20px);
     gap: clamp(12px, 1.3vw, 20px);
 }
 
 .tv-agenda-side {
     margin-top: 0;
     padding-top: 0;
+    padding-left: 14px;
     padding-left: clamp(12px, 1.3vw, 20px);
     border-top: 0;
     border-left: 1.5px solid #eceae2;
@@ -592,16 +662,16 @@ img { display: block; max-width: 100%; }
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
     margin-top: 4px;
 }
 
 .tv-report-qr-code {
     display: block;
+    width: 210px;
     width: clamp(190px, 25vh, 276px);
+    height: 210px;
     height: clamp(190px, 25vh, 276px);
     max-width: 100%;
-    aspect-ratio: 1 / 1;
     padding: 9px;
     border: 1.5px solid #dbe5df;
     border-radius: 18px;
@@ -618,10 +688,12 @@ img { display: block; max-width: 100%; }
 
 .tv-qr-caption {
     display: inline-block;
+    margin-top: 8px;
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--green-soft);
     color: var(--green);
+    font-size: 11px;
     font-size: clamp(10px, 0.82vw, 12px);
     font-weight: 700;
 }
@@ -629,6 +701,7 @@ img { display: block; max-width: 100%; }
 .tv-empty {
     margin: 4px 0;
     color: var(--muted);
+    font-size: 12px;
     font-size: clamp(10px, 0.9vw, 14px);
 }
 
@@ -640,7 +713,7 @@ img { display: block; max-width: 100%; }
     text-align: center;
 }
 
-/* ================= SLIDE 2: DOA HARIAN ACAK ================= */
+/* ================= SLIDE 3: DOA HARIAN ACAK ================= */
 .tv-slide-doa {
     display: flex;
     align-items: stretch;
@@ -654,9 +727,12 @@ img { display: block; max-width: 100%; }
     justify-content: center;
     width: 100%;
     height: 100%;
+    padding: 22px 36px;
     padding: clamp(16px, 2.2vh, 36px) clamp(22px, 3.6vw, 60px);
+    border-radius: 18px;
     border-radius: clamp(16px, 1.6vw, 24px);
     border: 2px solid rgba(226, 184, 75, 0.55);
+    background: #faf6eb;
     background:
         radial-gradient(ellipse at 50% 0%, rgba(226, 184, 75, 0.16), transparent 60%),
         linear-gradient(160deg, #fffdf7 0%, #f5f1e4 100%);
@@ -679,21 +755,21 @@ img { display: block; max-width: 100%; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
     flex: 0 0 auto;
 }
 
 .tv-doa-meta {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
 }
 
 .tv-doa-eyebrow {
+    margin-right: 8px;
     padding: 4px 13px;
     border-radius: 999px;
     background: var(--green);
     color: var(--gold);
+    font-size: 11px;
     font-size: clamp(10px, 0.85vw, 13px);
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -705,13 +781,16 @@ img { display: block; max-width: 100%; }
     border-radius: 999px;
     background: rgba(11, 59, 44, 0.09);
     color: var(--green);
+    font-size: 11px;
     font-size: clamp(10px, 0.85vw, 13px);
     font-weight: 700;
 }
 
 .tv-doa-title {
-    margin: 2px 0 0;
+    margin: 8px 0 0;
     color: var(--green);
+    font-size: 24px;
+    font-size: calc(24px * var(--doa-scale));
     font-size: calc(clamp(18px, 2vw, 32px) * var(--doa-scale));
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -723,8 +802,8 @@ img { display: block; max-width: 100%; }
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    margin-top: 14px;
     margin-top: clamp(10px, 1.5vh, 22px);
-    gap: clamp(8px, 1.3vh, 18px);
     min-height: 0;
 }
 
@@ -733,6 +812,8 @@ img { display: block; max-width: 100%; }
     max-width: 96%;
     color: var(--green);
     font-family: "Amiri", "Traditional Arabic", serif;
+    font-size: 34px;
+    font-size: calc(34px * var(--doa-scale));
     font-size: calc(clamp(24px, 3vw, 46px) * var(--doa-scale));
     font-weight: 700;
     line-height: 1.72;
@@ -742,9 +823,12 @@ img { display: block; max-width: 100%; }
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 200px;
     width: min(240px, 38%);
     height: 2px;
+    margin: 12px 0;
     flex: 0 0 auto;
+    background: var(--gold);
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
@@ -759,6 +843,8 @@ img { display: block; max-width: 100%; }
     margin: 0;
     max-width: 90%;
     color: #2f453c;
+    font-size: 16px;
+    font-size: calc(16px * var(--doa-scale));
     font-size: calc(clamp(14px, 1.35vw, 21px) * var(--doa-scale));
     font-weight: 500;
     line-height: 1.5;
@@ -766,35 +852,50 @@ img { display: block; max-width: 100%; }
 
 /* Skala adaptif otomatis untuk doa sedang & panjang agar tidak pernah terpotong */
 .tv-doa-card.is-medium .tv-doa-arab {
+    font-size: 26px;
+    font-size: calc(26px * var(--doa-scale));
     font-size: calc(clamp(20px, 2.35vw, 36px) * var(--doa-scale));
     line-height: 1.62;
 }
 
 .tv-doa-card.is-medium .tv-doa-meaning {
+    font-size: 15px;
+    font-size: calc(15px * var(--doa-scale));
     font-size: calc(clamp(13px, 1.2vw, 18px) * var(--doa-scale));
     line-height: 1.46;
 }
 
 .tv-doa-card.is-long {
+    padding: 16px 28px;
     padding: clamp(12px, 1.6vh, 24px) clamp(20px, 3vw, 48px);
 }
 
 .tv-doa-card.is-long .tv-doa-title {
+    font-size: 20px;
+    font-size: calc(20px * var(--doa-scale));
     font-size: calc(clamp(16px, 1.65vw, 26px) * var(--doa-scale));
 }
 
 .tv-doa-card.is-long .tv-doa-body {
+    margin-top: 10px;
     margin-top: clamp(8px, 1.1vh, 14px);
-    gap: clamp(6px, 1vh, 12px);
+}
+
+.tv-doa-card.is-long .tv-doa-divider {
+    margin: 8px 0;
 }
 
 .tv-doa-card.is-long .tv-doa-arab {
+    font-size: 22px;
+    font-size: calc(22px * var(--doa-scale));
     font-size: calc(clamp(17px, 1.9vw, 29px) * var(--doa-scale));
     line-height: 1.52;
 }
 
 .tv-doa-card.is-long .tv-doa-meaning {
     max-width: 94%;
+    font-size: 13px;
+    font-size: calc(13px * var(--doa-scale));
     font-size: calc(clamp(12px, 1.05vw, 16px) * var(--doa-scale));
     line-height: 1.42;
 }
@@ -802,7 +903,10 @@ img { display: block; max-width: 100%; }
 /* ================= SCHEDULED OVERLAY: IKRAR SANTRI TPQ ================= */
 .tv-ikrar-overlay {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 10;
     display: flex;
     align-items: stretch;
@@ -830,9 +934,12 @@ img { display: block; max-width: 100%; }
     justify-content: center;
     width: 100%;
     height: 100%;
+    padding: 20px 28px;
     padding: calc(clamp(16px, 2vh, 30px) * var(--ikrar-scale)) clamp(20px, 2.8vw, 42px);
+    border-radius: 18px;
     border-radius: clamp(16px, 1.6vw, 24px);
     border: 2.5px solid var(--gold);
+    background: #f8faf6;
     background:
         radial-gradient(ellipse at 100% 0%, rgba(226, 184, 75, 0.2), transparent 45%),
         radial-gradient(ellipse at 0% 100%, rgba(11, 59, 44, 0.08), transparent 45%),
@@ -844,6 +951,7 @@ img { display: block; max-width: 100%; }
 
 .tv-ikrar-header {
     text-align: center;
+    margin-bottom: 14px;
     margin-bottom: calc(clamp(10px, 1.6vh, 22px) * var(--ikrar-scale));
     flex: 0 0 auto;
 }
@@ -851,11 +959,11 @@ img { display: block; max-width: 100%; }
 .tv-ikrar-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     padding: 4px 13px;
     border-radius: 999px;
     background: var(--green);
     color: var(--gold);
+    font-size: 11px;
     font-size: calc(clamp(10px, 0.85vw, 13px) * var(--ikrar-scale));
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -863,8 +971,11 @@ img { display: block; max-width: 100%; }
 }
 
 .tv-ikrar-header h2 {
+    margin: 6px 0 0;
     margin: calc(6px * var(--ikrar-scale)) 0 0;
     color: var(--green);
+    font-size: 26px;
+    font-size: calc(26px * var(--ikrar-scale));
     font-size: calc(clamp(20px, 2.3vw, 36px) * var(--ikrar-scale));
     font-weight: 800;
     letter-spacing: -0.025em;
@@ -874,6 +985,8 @@ img { display: block; max-width: 100%; }
 .tv-ikrar-subtitle {
     margin: 3px 0 0;
     color: var(--muted);
+    font-size: 14px;
+    font-size: calc(14px * var(--ikrar-scale));
     font-size: calc(clamp(11px, 1.05vw, 17px) * var(--ikrar-scale));
     font-weight: 600;
 }
@@ -881,6 +994,9 @@ img { display: block; max-width: 100%; }
 .tv-ikrar-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 12px;
+    gap: 12px;
+    grid-gap: calc(clamp(8px, 1.1vw, 16px) * var(--ikrar-scale));
     gap: calc(clamp(8px, 1.1vw, 16px) * var(--ikrar-scale));
     margin: 0;
     padding: 0;
@@ -893,37 +1009,52 @@ img { display: block; max-width: 100%; }
 }
 
 .tv-ikrar-card.is-many .tv-ikrar-item {
+    padding: 10px 13px;
     padding: calc(clamp(8px, 1vh, 14px) * var(--ikrar-scale)) calc(clamp(10px, 1.1vw, 16px) * var(--ikrar-scale));
     border-radius: 13px;
 }
 
 .tv-ikrar-card.is-many .tv-ikrar-num {
+    width: 32px;
     width: calc(clamp(28px, 2.3vw, 38px) * var(--ikrar-scale));
+    height: 32px;
     height: calc(clamp(28px, 2.3vw, 38px) * var(--ikrar-scale));
+    font-size: 15px;
     font-size: calc(clamp(13px, 1.15vw, 18px) * var(--ikrar-scale));
 }
 
 .tv-ikrar-card.is-many .tv-ikrar-text {
+    font-size: 15px;
+    font-size: calc(15px * var(--ikrar-scale));
     font-size: calc(clamp(13px, 1.2vw, 19px) * var(--ikrar-scale));
     line-height: 1.25;
 }
 
 .tv-ikrar-card.is-dense .tv-ikrar-list {
+    grid-gap: 8px;
+    gap: 8px;
+    grid-gap: calc(clamp(6px, 0.8vw, 11px) * var(--ikrar-scale));
     gap: calc(clamp(6px, 0.8vw, 11px) * var(--ikrar-scale));
 }
 
 .tv-ikrar-card.is-dense .tv-ikrar-item {
+    padding: 8px 10px;
     padding: calc(clamp(6px, 0.75vh, 10px) * var(--ikrar-scale)) calc(clamp(8px, 0.9vw, 13px) * var(--ikrar-scale));
     border-radius: 11px;
 }
 
 .tv-ikrar-card.is-dense .tv-ikrar-num {
+    width: 28px;
     width: calc(clamp(24px, 2vw, 32px) * var(--ikrar-scale));
+    height: 28px;
     height: calc(clamp(24px, 2vw, 32px) * var(--ikrar-scale));
+    font-size: 13px;
     font-size: calc(clamp(12px, 1vw, 15px) * var(--ikrar-scale));
 }
 
 .tv-ikrar-card.is-dense .tv-ikrar-text {
+    font-size: 13px;
+    font-size: calc(13px * var(--ikrar-scale));
     font-size: calc(clamp(11.5px, 1vw, 15.5px) * var(--ikrar-scale));
     line-height: 1.22;
 }
@@ -931,7 +1062,7 @@ img { display: block; max-width: 100%; }
 .tv-ikrar-item {
     display: flex;
     align-items: center;
-    gap: calc(clamp(10px, 1.1vw, 16px) * var(--ikrar-scale));
+    padding: 12px 16px;
     padding: calc(clamp(10px, 1.3vh, 17px) * var(--ikrar-scale)) calc(clamp(12px, 1.4vw, 20px) * var(--ikrar-scale));
     border-radius: 16px;
     border: 1.5px solid #dce6e0;
@@ -951,20 +1082,28 @@ img { display: block; max-width: 100%; }
 }
 
 .tv-ikrar-num {
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
     width: calc(clamp(34px, 2.8vw, 46px) * var(--ikrar-scale));
+    height: 38px;
     height: calc(clamp(34px, 2.8vw, 46px) * var(--ikrar-scale));
+    margin-right: 12px;
     flex: 0 0 auto;
     border-radius: 50%;
+    background: var(--gold);
     background: linear-gradient(145deg, #f0cc6c, #e2b84b);
     color: var(--green);
+    font-size: 17px;
     font-size: calc(clamp(15px, 1.4vw, 21px) * var(--ikrar-scale));
     font-weight: 800;
 }
 
 .tv-ikrar-text {
     color: var(--green);
+    font-size: 17px;
+    font-size: calc(17px * var(--ikrar-scale));
     font-size: calc(clamp(14px, 1.45vw, 23px) * var(--ikrar-scale));
     font-weight: 700;
     line-height: 1.28;
@@ -975,18 +1114,18 @@ img { display: block; max-width: 100%; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
     color: #bfd0c7;
+    font-size: 11px;
     font-size: clamp(10px, 0.85vw, 13px);
 }
 
 .tv-slide-controls {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
 }
 
 .tv-slide-pill {
+    margin-right: 8px;
     padding: 5px 12px;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 999px;
@@ -1005,6 +1144,7 @@ img { display: block; max-width: 100%; }
 }
 
 .tv-progress-bar {
+    width: 84px;
     width: clamp(64px, 7vw, 120px);
     height: 5px;
     overflow: hidden;
@@ -1034,8 +1174,10 @@ img { display: block; max-width: 100%; }
 /* ================= COMPACT HEIGHT TV / LAPTOP (720p) ================= */
 @media (max-height: 850px) and (min-width: 901px) {
     .tv-screen {
+        grid-gap: 10px;
         gap: 10px;
-        padding-block: 12px;
+        padding-top: 12px;
+        padding-bottom: 12px;
     }
     .tv-brand img {
         width: 50px;
@@ -1045,51 +1187,71 @@ img { display: block; max-width: 100%; }
         font-size: 26px;
     }
     .tv-prayer-panel {
-        padding-block: 12px;
+        padding-top: 12px;
+        padding-bottom: 12px;
     }
     .tv-prayer-grid {
         margin-top: 8px;
     }
     .tv-prayer-time {
         min-height: 74px;
-        padding-block: 6px;
+        padding-top: 6px;
+        padding-bottom: 6px;
     }
     .tv-panel {
-        padding-block: 13px;
+        padding-top: 13px;
+        padding-bottom: 13px;
     }
     .tv-list-row,
     .tv-agenda-row {
-        padding-block: 5px;
+        padding-top: 5px;
+        padding-bottom: 5px;
     }
     .tv-report-qr-code {
+        width: 176px;
         width: clamp(156px, 23vh, 206px);
+        height: 176px;
         height: clamp(156px, 23vh, 206px);
     }
     .tv-doa-arab {
+        font-size: 26px;
+        font-size: calc(26px * var(--doa-scale));
         font-size: calc(clamp(20px, 2.5vw, 34px) * var(--doa-scale));
         line-height: 1.58;
     }
     .tv-doa-meaning {
+        font-size: 14px;
+        font-size: calc(14px * var(--doa-scale));
         font-size: calc(clamp(12px, 1.2vw, 17px) * var(--doa-scale));
     }
     .tv-doa-card.is-long .tv-doa-arab {
+        font-size: 20px;
+        font-size: calc(20px * var(--doa-scale));
         font-size: calc(clamp(16px, 1.75vw, 24px) * var(--doa-scale));
         line-height: 1.46;
     }
     .tv-doa-card.is-long .tv-doa-meaning {
+        font-size: 12px;
+        font-size: calc(12px * var(--doa-scale));
         font-size: calc(clamp(11px, 0.98vw, 14px) * var(--doa-scale));
         line-height: 1.38;
     }
     .tv-ikrar-header {
+        margin-bottom: 8px;
         margin-bottom: calc(8px * var(--ikrar-scale));
     }
     .tv-ikrar-header h2 {
+        font-size: 22px;
+        font-size: calc(22px * var(--ikrar-scale));
         font-size: calc(clamp(18px, 2vw, 28px) * var(--ikrar-scale));
     }
     .tv-ikrar-item {
+        padding: 8px 12px;
         padding: calc(8px * var(--ikrar-scale)) calc(12px * var(--ikrar-scale));
     }
     .tv-ikrar-text {
+        font-size: 14px;
+        font-size: calc(14px * var(--ikrar-scale));
         font-size: calc(clamp(12px, 1.2vw, 18px) * var(--ikrar-scale));
     }
 }
@@ -1154,6 +1316,7 @@ img { display: block; max-width: 100%; }
         grid-template-columns: minmax(0, 1fr);
     }
     .tv-prayer-time strong {
+        font-size: 28px;
         font-size: clamp(24px, 6vw, 42px);
     }
     .tv-footer {
@@ -1165,14 +1328,11 @@ img { display: block; max-width: 100%; }
 @media (max-width: 600px) {
     .tv-header {
         align-items: flex-start;
-        gap: 12px;
-    }
-    .tv-brand {
-        gap: 8px;
     }
     .tv-brand img {
         width: 46px;
         height: 46px;
+        margin-right: 8px;
     }
     .tv-brand h1 {
         font-size: 22px;
@@ -1185,8 +1345,5 @@ img { display: block; max-width: 100%; }
     }
     .tv-prayer-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .tv-activity-grid {
-        grid-template-columns: minmax(0, 1fr);
     }
 }

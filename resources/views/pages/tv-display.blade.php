@@ -344,7 +344,7 @@
                     for (const p of config.prayers) {
                         const mins = toMinutes(p.time);
                         if (mins !== null && mins * 60 > jkt.totalSeconds) {
-                            nextPrayer = { ...p, seconds: mins * 60 };
+                            nextPrayer = { key: p.key, name: p.name, time: p.time, seconds: mins * 60 };
                             break;
                         }
                     }
@@ -480,7 +480,8 @@
             const goToSlide = (targetIndex) => {
                 if (slides.length <= 1) return;
                 const nextIndex = ((targetIndex % slides.length) + slides.length) % slides.length;
-                const nextKey = slides[nextIndex]?.getAttribute('data-tv-slide');
+                const nextSlideEl = slides[nextIndex];
+                const nextKey = nextSlideEl ? nextSlideEl.getAttribute('data-tv-slide') : null;
 
                 if (nextKey === 'doa' && activeSlide !== nextIndex && duas.length > 1) {
                     duaIndex = (duaIndex + 1) % duas.length;
