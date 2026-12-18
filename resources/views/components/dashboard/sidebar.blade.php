@@ -22,7 +22,7 @@
         <x-dashboard.nav-item label="ZISWAF" icon="heart" :href="route('dashboard.ziswaf')" :active="request()->routeIs('dashboard.ziswaf*')" />
         <x-dashboard.nav-item label="Galeri & Media" icon="image" :href="route('dashboard.galeri')" :active="request()->routeIs('dashboard.galeri*')" />
         <x-dashboard.nav-item label="Kontak" icon="phone" :href="route('dashboard.kontak')" :active="request()->routeIs('dashboard.kontak*')" />
-        {{-- <x-dashboard.nav-item label="Tampilan Smart TV" icon="display" :href="route('tv.display')" /> --}}
+        <x-dashboard.nav-item label="Layar TV Masjid" icon="display" :href="route('dashboard.tv')" :active="request()->routeIs('dashboard.tv*')" />
     </nav>
 
     <p class="dashboard-sidebar-label">Pengaturan</p>
