@@ -15,6 +15,8 @@ beforeEach(function () {
     Cache::flush();
     // Jumat, 13 November 2026 pukul 10.00 WIB (di luar jam default Ikrar TPQ 16.00-16.15).
     $this->travelTo(CarbonImmutable::parse('2026-11-13 10:00:00', 'Asia/Jakarta'));
+    $this->doaApiDown = false;
+
     Http::fake([
         'https://api.myquran.com/v3/sholat/*' => Http::response([
             'status' => true,
@@ -33,17 +35,19 @@ beforeEach(function () {
                 ],
             ],
         ]),
-        'https://api.myquran.com/v2/doa/all' => Http::response([
-            'status' => true,
-            'data' => [
-                [
-                    'judul' => 'Doa Dari API myQuran',
-                    'doa' => 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً',
-                    'artinya' => 'Ya Tuhan kami, berilah kami kebaikan di dunia.',
-                    'source' => 'quran',
+        'https://api.myquran.com/v2/doa/all' => fn () => $this->doaApiDown
+            ? Http::response([], 500)
+            : Http::response([
+                'status' => true,
+                'data' => [
+                    [
+                        'judul' => 'Doa Dari API myQuran',
+                        'doa' => 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً',
+                        'artinya' => 'Ya Tuhan kami, berilah kami kebaikan di dunia.',
+                        'source' => 'quran',
+                    ],
                 ],
-            ],
-        ]),
+            ]),
         'https://api.myquran.com/v2/doa/random' => Http::response(['status' => false], 500),
     ]);
 });
@@ -95,10 +99,7 @@ test('TV display uses current published database content, QR report link, all ki
 });
 
 test('TV display falls back to 10 static duas when myQuran doa API fails', function () {
-    Http::fake([
-        'https://api.myquran.com/v3/sholat/*' => Http::response(['status' => false], 500),
-        'https://api.myquran.com/v2/doa/*' => Http::response([], 500),
-    ]);
+    $this->doaApiDown = true;
 
     $response = $this->get(route('tv.display'))
         ->assertOk()
