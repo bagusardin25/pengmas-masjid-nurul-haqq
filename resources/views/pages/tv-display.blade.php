@@ -290,6 +290,8 @@
             const ikrarCard = document.querySelector('[data-tv-ikrar-card]');
             const kitabCard = document.querySelector('[data-tv-kitab-card]');
             const doaCard = document.querySelector('[data-tv-doa-card]');
+            const reportBox = document.querySelector('.tv-reports');
+            const reportQrCode = document.querySelector('.tv-report-qr-code');
             const doaTitleEl = document.querySelector('[data-tv-doa-title]');
             const doaSourceEl = document.querySelector('[data-tv-doa-source]');
             const doaArabEl = document.querySelector('[data-tv-doa-arab]');
@@ -536,10 +538,67 @@
                 }
             });
 
+            const fitQrCode = () => {
+                if (!reportBox || !reportQrCode) return;
+                reportQrCode.style.width = '';
+                reportQrCode.style.height = '';
+
+                const boxH = reportBox.clientHeight;
+                const boxW = reportBox.clientWidth;
+                if (boxH <= 0 || boxW <= 0) return;
+
+                const heading = reportBox.querySelector('h3');
+                const caption = reportBox.querySelector('.tv-qr-caption');
+                const usedH = (heading ? heading.offsetHeight + 10 : 0) + (caption ? caption.offsetHeight + 12 : 0) + 12;
+                const avail = Math.floor(Math.min(boxW - 4, boxH - usedH));
+
+                if (avail > 80 && reportQrCode.offsetHeight > avail) {
+                    reportQrCode.style.width = avail + 'px';
+                    reportQrCode.style.height = avail + 'px';
+                }
+            };
+
             const fitAll = () => {
+                fitQrCode();
                 fitDuaCard();
                 fitKitabCard();
                 fitIkrarCard();
+            };
+
+            // 4. Auto-Scale Virtual Stage untuk Smart TV ber-DPI tinggi (mis. Xiaomi TV 960x540 / 853x480)
+            //    agar seluruh konten & QR selalu muat penuh 100% tanpa terpotong atau terasa nge-zoom.
+            const applyTvViewportScale = () => {
+                if (!root) return;
+                const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+                const vh = window.innerHeight || document.documentElement.clientHeight || 720;
+                const isLandscape = vw >= vh;
+                const minDesignW = 1280;
+                const minDesignH = 720;
+
+                if (isLandscape && (vw < minDesignW || vh < minDesignH)) {
+                    const scale = Math.min(vw / minDesignW, vh / minDesignH);
+                    const virtualW = Math.ceil(vw / scale);
+                    const virtualH = Math.ceil(vh / scale);
+
+                    document.body.classList.add('is-tv-scaled');
+                    root.classList.add('is-tv-scaled');
+                    root.style.width = `${virtualW}px`;
+                    root.style.height = `${virtualH}px`;
+                    root.style.minHeight = `${virtualH}px`;
+                    root.style.transform = `scale(${scale})`;
+                } else {
+                    document.body.classList.remove('is-tv-scaled');
+                    root.classList.remove('is-tv-scaled');
+                    root.style.width = '';
+                    root.style.height = '';
+                    root.style.minHeight = '';
+                    root.style.transform = '';
+                }
+            };
+
+            const syncLayout = () => {
+                applyTvViewportScale();
+                fitAll();
             };
 
             updateClockAndPrayers();
@@ -547,10 +606,10 @@
             if (duas.length > 0) {
                 renderDua(duaIndex, false);
             }
-            fitAll();
-            window.addEventListener('resize', fitAll);
+            syncLayout();
+            window.addEventListener('resize', syncLayout);
             if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(fitAll);
+                document.fonts.ready.then(syncLayout);
             }
             if (slides.length > 1) {
                 goToSlide(activeSlide);

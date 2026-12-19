@@ -5,7 +5,7 @@
     --green: #0b3b2c;
     --green-mid: #164b3b;
     --green-soft: #edf4f0;
-    --muted: #5e6d66;
+    --muted: #3b4e46;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -18,6 +18,54 @@ img { display: block; max-width: 100%; }
     margin: 0;
     background: #0b3b2c;
     color: #123d30;
+}
+
+.tv-body.is-tv-scaled {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.tv-screen.is-tv-scaled {
+    transform-origin: 0 0;
+    grid-gap: 10px;
+    gap: 10px;
+    padding: 12px 18px;
+}
+
+.tv-screen.is-tv-scaled .tv-brand img {
+    width: 52px;
+    height: 52px;
+}
+
+.tv-screen.is-tv-scaled .tv-brand h1 {
+    font-size: 28px;
+}
+
+.tv-screen.is-tv-scaled .tv-clock {
+    font-size: 34px;
+}
+
+.tv-screen.is-tv-scaled .tv-prayer-panel {
+    padding: 12px 18px;
+}
+
+.tv-screen.is-tv-scaled .tv-prayer-grid {
+    margin-top: 8px;
+}
+
+.tv-screen.is-tv-scaled .tv-prayer-time {
+    min-height: 76px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.tv-screen.is-tv-scaled .tv-prayer-time strong {
+    font-size: 32px;
+}
+
+.tv-screen.is-tv-scaled .tv-panel {
+    padding: 14px 18px;
 }
 
 .tv-screen {
@@ -128,10 +176,17 @@ img { display: block; max-width: 100%; }
 .tv-clock-wrap .tv-address {
     max-width: 52vw;
     margin-top: 2px;
-    color: #c7d7cf;
+    color: #d3e1da;
     font-size: 11px;
     font-size: clamp(10px, 0.9vw, 14px);
     font-weight: 400;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tv-screen.is-tv-scaled .tv-clock-wrap .tv-address {
+    max-width: 720px;
 }
 
 /* ================= PRAYER SCHEDULE PANEL ================= */
@@ -362,21 +417,32 @@ img { display: block; max-width: 100%; }
 }
 
 .tv-panel-heading {
+    flex-wrap: nowrap;
     margin-bottom: 12px;
     margin-bottom: clamp(10px, 1.1vw, 16px);
     padding-bottom: 10px;
     padding-bottom: clamp(8px, 0.9vw, 12px);
-    border-bottom: 1.5px solid #eef0eb;
+    border-bottom: 1.5px solid #e2e7e3;
+}
+
+.tv-panel-heading h2 {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .tv-panel-heading > span {
-    color: #8a6a12;
+    flex: 0 0 auto;
+    margin-left: 10px;
+    color: #7c5c0c;
     font-size: 11px;
     font-size: clamp(9px, 0.85vw, 13px);
     font-weight: 800;
     letter-spacing: 0.06em;
     text-align: right;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .tv-routine-list {
@@ -426,6 +492,7 @@ img { display: block; max-width: 100%; }
     min-height: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-gap: 10px;
+    grid-gap: calc(10px * var(--kitab-scale));
     gap: 10px;
     gap: calc(10px * var(--kitab-scale));
     align-content: start;
@@ -661,6 +728,8 @@ img { display: block; max-width: 100%; }
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    flex: 1 1 auto;
+    min-height: 0;
     margin-top: 4px;
 }
 
@@ -677,6 +746,11 @@ img { display: block; max-width: 100%; }
     background: #fff;
     box-shadow: 0 8px 22px rgba(11, 59, 44, 0.1);
     line-height: 0;
+}
+
+.tv-screen.is-tv-scaled .tv-report-qr-code {
+    width: 204px;
+    height: 204px;
 }
 
 .tv-report-qr-code svg {
@@ -984,6 +1058,7 @@ img { display: block; max-width: 100%; }
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-gap: 12px;
+    grid-gap: calc(12px * var(--ikrar-scale));
     gap: 12px;
     gap: calc(12px * var(--ikrar-scale));
     margin: 0;
@@ -1019,6 +1094,7 @@ img { display: block; max-width: 100%; }
 
 .tv-ikrar-card.is-dense .tv-ikrar-list {
     grid-gap: 8px;
+    grid-gap: calc(8px * var(--ikrar-scale));
     gap: 8px;
     gap: calc(8px * var(--ikrar-scale));
 }
@@ -1234,94 +1310,94 @@ img { display: block; max-width: 100%; }
     }
 }
 
-/* ================= TABLET & MOBILE FALLBACK ================= */
-@media (max-width: 900px) {
-    .tv-screen {
+/* ================= TABLET & MOBILE FALLBACK (hanya portrait / layar sempit bukan TV landscape) ================= */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 560px) {
+    .tv-screen:not(.is-tv-scaled) {
         height: auto;
         min-height: 100vh;
         grid-template-rows: auto auto auto auto;
         overflow: visible;
     }
-    .tv-stage {
+    .tv-screen:not(.is-tv-scaled) .tv-stage {
         overflow: visible;
     }
-    .tv-slides-track {
+    .tv-screen:not(.is-tv-scaled) .tv-slides-track {
         height: auto;
     }
-    .tv-slide {
+    .tv-screen:not(.is-tv-scaled) .tv-slide {
         position: relative;
         display: none;
         transform: none;
     }
-    .tv-slide.is-active {
+    .tv-screen:not(.is-tv-scaled) .tv-slide.is-active {
         display: block;
     }
-    .tv-content-grid {
+    .tv-screen:not(.is-tv-scaled) .tv-content-grid {
         height: auto;
         grid-template-columns: minmax(0, 1fr);
         overflow: visible;
     }
-    .tv-panel {
+    .tv-screen:not(.is-tv-scaled) .tv-panel {
         overflow: visible;
     }
-    .tv-ziswaf-grid {
+    .tv-screen:not(.is-tv-scaled) .tv-ziswaf-grid {
         grid-template-columns: minmax(0, 1fr);
     }
-    .tv-agenda-side {
+    .tv-screen:not(.is-tv-scaled) .tv-agenda-side {
         margin-top: 12px;
         padding-top: 12px;
         padding-left: 0;
         border-top: 1.5px solid #e8e5dc;
         border-left: 0;
     }
-    .tv-ikrar-overlay {
+    .tv-screen:not(.is-tv-scaled) .tv-ikrar-overlay {
         position: relative;
         display: none;
         transform: none;
     }
-    .tv-ikrar-overlay.is-visible {
+    .tv-screen:not(.is-tv-scaled) .tv-ikrar-overlay.is-visible {
         display: block;
     }
-    .tv-screen.is-ikrar-active .tv-slides-track {
+    .tv-screen:not(.is-tv-scaled).is-ikrar-active .tv-slides-track {
         display: none;
     }
-    .tv-ikrar-list,
-    .tv-ikrar-card.is-many .tv-ikrar-list,
-    .tv-ikrar-card.is-dense .tv-ikrar-list,
-    .tv-kitab-grid,
-    .tv-kitab-panel.is-many .tv-kitab-grid,
-    .tv-kitab-panel.is-dense .tv-kitab-grid {
+    .tv-screen:not(.is-tv-scaled) .tv-ikrar-list,
+    .tv-screen:not(.is-tv-scaled) .tv-ikrar-card.is-many .tv-ikrar-list,
+    .tv-screen:not(.is-tv-scaled) .tv-ikrar-card.is-dense .tv-ikrar-list,
+    .tv-screen:not(.is-tv-scaled) .tv-kitab-grid,
+    .tv-screen:not(.is-tv-scaled) .tv-kitab-panel.is-many .tv-kitab-grid,
+    .tv-screen:not(.is-tv-scaled) .tv-kitab-panel.is-dense .tv-kitab-grid {
         grid-template-columns: minmax(0, 1fr);
     }
-    .tv-prayer-time strong {
+    .tv-screen:not(.is-tv-scaled) .tv-prayer-time strong {
         font-size: 28px;
         font-size: clamp(24px, 6vw, 42px);
     }
-    .tv-footer {
+    .tv-screen:not(.is-tv-scaled) .tv-footer {
         flex-wrap: wrap;
         justify-content: center;
     }
 }
 
-@media (max-width: 600px) {
-    .tv-header {
+@media (max-width: 600px) and (orientation: portrait) {
+    .tv-screen:not(.is-tv-scaled) .tv-header {
         align-items: flex-start;
     }
-    .tv-brand img {
+    .tv-screen:not(.is-tv-scaled) .tv-brand img {
         width: 46px;
         height: 46px;
         margin-right: 8px;
     }
-    .tv-brand h1 {
+    .tv-screen:not(.is-tv-scaled) .tv-brand h1 {
         font-size: 22px;
     }
-    .tv-clock {
+    .tv-screen:not(.is-tv-scaled) .tv-clock {
         font-size: 25px;
     }
-    .tv-clock-wrap .tv-address {
+    .tv-screen:not(.is-tv-scaled) .tv-clock-wrap .tv-address {
         display: none;
     }
-    .tv-prayer-grid {
+    .tv-screen:not(.is-tv-scaled) .tv-prayer-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
